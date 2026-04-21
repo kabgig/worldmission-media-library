@@ -1,0 +1,2175 @@
+[
+  {
+    "id": "hebrew-coll-translators-amalgamated-hebrew-ot-tahot",
+    "title": "Translators Amalgamated Hebrew OT (TAHOT)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "hebrew",
+    "collection": "Translators Amalgamated Hebrew OT (TAHOT)",
+    "desc": "Composite Hebrew OT with morphological tagging, prepared for Bible translators.",
+    "words": "4 docs",
+    "langs": [
+      "HEB",
+      "ARC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ה",
+    "kind": "collection"
+  },
+  {
+    "id": "hebrew-coll-westminster-leningrad-codex-morphhb",
+    "title": "Westminster Leningrad Codex (MorphHB)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "hebrew",
+    "collection": "Westminster Leningrad Codex (MorphHB)",
+    "desc": "Hebrew Bible from Codex Leningradensis with morphological tagging.",
+    "words": "39 docs",
+    "langs": [
+      "HEB",
+      "ARC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ה",
+    "kind": "collection"
+  },
+  {
+    "id": "hebrew-coll-targum-onkelos-pentateuch",
+    "title": "Targum Onkelos (Pentateuch)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "hebrew",
+    "collection": "Targum Onkelos (Pentateuch)",
+    "desc": "Aramaic translation/paraphrase of the Pentateuch attributed to Onkelos (1st–2nd c. CE).",
+    "words": "5 docs",
+    "langs": [
+      "HEB",
+      "ARC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ה",
+    "kind": "collection"
+  },
+  {
+    "id": "hebrew-coll-dss-variants",
+    "title": "DSS Variants",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "hebrew",
+    "collection": "DSS Variants",
+    "desc": "Dead Sea Scrolls textual variants compared against the Masoretic Text.",
+    "words": "8 docs",
+    "langs": [
+      "HEB",
+      "ARC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ה",
+    "kind": "collection"
+  },
+  {
+    "id": "hebrew-coll-bhsa-hebrew",
+    "title": "BHSA Hebrew",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "hebrew",
+    "collection": "BHSA Hebrew",
+    "desc": "Biblia Hebraica Stuttgartensia Amstelodamensis — Hebrew Bible with linguistic annotation.",
+    "words": "1 docs",
+    "langs": [
+      "HEB",
+      "ARC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ה",
+    "kind": "collection"
+  },
+  {
+    "id": "hebrew-coll-targums",
+    "title": "Targums",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "hebrew",
+    "collection": "Targums",
+    "desc": "Aramaic translations and paraphrases of Hebrew Scripture.",
+    "words": "1 docs",
+    "langs": [
+      "HEB",
+      "ARC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ה",
+    "kind": "collection"
+  },
+  {
+    "id": "greek-coll-translators-amalgamated-greek-nt-tagnt",
+    "title": "Translators Amalgamated Greek NT (TAGNT)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "greek",
+    "collection": "Translators Amalgamated Greek NT (TAGNT)",
+    "desc": "Composite Greek NT with morphological tagging, prepared for Bible translators.",
+    "words": "2 docs",
+    "langs": [
+      "GRC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "Ψ",
+    "kind": "collection"
+  },
+  {
+    "id": "greek-coll-thgnt-greek-nt",
+    "title": "THGNT (Greek NT)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "greek",
+    "collection": "THGNT (Greek NT)",
+    "desc": "Tyndale House Greek New Testament — diplomatic edition based on the earliest manuscripts.",
+    "words": "2 docs",
+    "langs": [
+      "GRC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "Ψ",
+    "kind": "collection"
+  },
+  {
+    "id": "greek-coll-morphgnt-sblgnt-edition",
+    "title": "MorphGNT SBLGNT Edition",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "greek",
+    "collection": "MorphGNT SBLGNT Edition",
+    "desc": "SBL Greek New Testament with full morphological parsing.",
+    "words": "27 docs",
+    "langs": [
+      "GRC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "Ψ",
+    "kind": "collection"
+  },
+  {
+    "id": "greek-coll-nt-critical-apparatus",
+    "title": "NT Critical Apparatus",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "greek",
+    "collection": "NT Critical Apparatus",
+    "desc": "Critical apparatus for the Greek New Testament — variant readings across manuscripts.",
+    "words": "27 docs",
+    "langs": [
+      "GRC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "Ψ",
+    "kind": "collection"
+  },
+  {
+    "id": "greek-coll-byzantine-greek-new-testament",
+    "title": "Byzantine Greek New Testament",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "greek",
+    "collection": "Byzantine Greek New Testament",
+    "desc": "Greek NT in the Byzantine textual tradition (majority text). Ed. Robinson-Pierpont.",
+    "words": "27 docs",
+    "langs": [
+      "GRC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "Ψ",
+    "kind": "collection"
+  },
+  {
+    "id": "greek-coll-tyndale-house-greek-nt-thgnt-per-book",
+    "title": "Tyndale House Greek NT (THGNT, per-book)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "greek",
+    "collection": "Tyndale House Greek NT (THGNT, per-book)",
+    "desc": "Per-book editions of the THGNT — diplomatic edition based on the earliest manuscripts.",
+    "words": "27 docs",
+    "langs": [
+      "GRC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "Ψ",
+    "kind": "collection"
+  },
+  {
+    "id": "greek-coll-peshitta-syriac-new-testament",
+    "title": "Peshitta (Syriac New Testament)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "greek",
+    "collection": "Peshitta (Syriac New Testament)",
+    "desc": "Syriac NT — the standard Bible of Syriac-speaking Christianity.",
+    "words": "27 docs",
+    "langs": [
+      "GRC"
+    ],
+    "tier": "Scholarly",
+    "glyph": "Ψ",
+    "kind": "collection"
+  },
+  {
+    "id": "lxx-coll-lxx-morphology",
+    "title": "LXX Morphology",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "latin",
+    "collection": "LXX Morphology",
+    "desc": "Septuagint with morphological tagging for grammatical analysis.",
+    "words": "5 docs",
+    "langs": [
+      "GRC",
+      "LAT"
+    ],
+    "tier": "Scholarly",
+    "glyph": "V",
+    "kind": "collection"
+  },
+  {
+    "id": "lxx-coll-septuagint-lxx-swete-edition",
+    "title": "Septuagint (LXX) — Swete Edition",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "latin",
+    "collection": "Septuagint (LXX) — Swete Edition",
+    "desc": "H.B. Swete's edition of the Septuagint (1894), based primarily on Codex Vaticanus.",
+    "words": "60 docs",
+    "langs": [
+      "GRC",
+      "LAT"
+    ],
+    "tier": "Scholarly",
+    "glyph": "V",
+    "kind": "collection"
+  },
+  {
+    "id": "lxx-coll-septuagint-lxx",
+    "title": "Septuagint (LXX)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "latin",
+    "collection": "Septuagint (LXX)",
+    "desc": "Greek translation of the Hebrew Old Testament — the Bible of the early church.",
+    "words": "61 docs",
+    "langs": [
+      "GRC",
+      "LAT"
+    ],
+    "tier": "Scholarly",
+    "glyph": "V",
+    "kind": "collection"
+  },
+  {
+    "id": "lxx-coll-lxx-nathan-s-edition",
+    "title": "LXX Nathan's Edition",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "latin",
+    "collection": "LXX Nathan's Edition",
+    "desc": "Nathan's edition of the Septuagint.",
+    "words": "56 docs",
+    "langs": [
+      "GRC",
+      "LAT"
+    ],
+    "tier": "Scholarly",
+    "glyph": "V",
+    "kind": "collection"
+  },
+  {
+    "id": "lxx-coll-vulgate",
+    "title": "Vulgate",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "latin",
+    "collection": "Vulgate",
+    "desc": "Jerome's Latin translation of the Bible (4th–5th c.) — the standard Bible of the Western church for over a millennium.",
+    "words": "70 docs",
+    "langs": [
+      "GRC",
+      "LAT"
+    ],
+    "tier": "Scholarly",
+    "glyph": "V",
+    "kind": "collection"
+  },
+  {
+    "id": "lxx-coll-vetus-latina",
+    "title": "Vetus Latina",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "latin",
+    "collection": "Vetus Latina",
+    "desc": "Old Latin Bible translations predating Jerome's Vulgate (2nd–3rd c.).",
+    "words": "1 docs",
+    "langs": [
+      "GRC",
+      "LAT"
+    ],
+    "tier": "Scholarly",
+    "glyph": "V",
+    "kind": "collection"
+  },
+  {
+    "id": "patristic-coll-pre-nicene-main-corpus",
+    "title": "pre-nicene (main corpus)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "patristic",
+    "collection": "pre-nicene (main corpus)",
+    "desc": "Pre-Nicene church fathers (before 325 CE) — Justin Martyr, Irenaeus, Tertullian, Clement of Alexandria, Origen, Cyprian, and other voices from the first three centuries.",
+    "words": "391 docs",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "collection"
+  },
+  {
+    "id": "patristic-coll-pre-nicene-fathers-curated",
+    "title": "Pre-Nicene Fathers (curated)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers (curated)",
+    "desc": "Curated selection of pre-Nicene homilies and treatises.",
+    "words": "33 docs",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "collection"
+  },
+  {
+    "id": "parabiblical-coll-pseudepigrapha-primary",
+    "title": "pseudepigrapha (primary)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "parabiblical",
+    "collection": "pseudepigrapha (primary)",
+    "desc": "Preterocanonical texts — patriarchal testaments, 1 Enoch, Jubilees, and related writings received as authoritative scripture before any canonical list existed.",
+    "words": "87 docs",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "collection"
+  },
+  {
+    "id": "parabiblical-coll-pseudepigrapha-supplementary",
+    "title": "Pseudepigrapha (supplementary)",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "parabiblical",
+    "collection": "Pseudepigrapha (supplementary)",
+    "desc": "Additional preterocanonical materials and cross-references.",
+    "words": "2 docs",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "collection"
+  },
+  {
+    "id": "qumran-coll-qumran",
+    "title": "qumran",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "qumran",
+    "collection": "qumran",
+    "desc": "Dead Sea Scrolls — non-biblical texts from the Zadokite settlement at Qumran. Transcription: Martin Abegg. Commentary: TANhub original summaries.",
+    "words": "34 docs",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "collection"
+  },
+  {
+    "id": "vernacular-coll-b-blia-evang-lica-catalana-bec-partial",
+    "title": "Bíblia Evangèlica Catalana (BEC) — partial",
+    "author": "Collection",
+    "dates": "—",
+    "tradition": "vernacular",
+    "collection": "Bíblia Evangèlica Catalana (BEC) — partial",
+    "desc": "Modern Catalan Protestant translation in USX 3.0. Reception-language reference for producing Catalan output (Publius articles, Substack drafts, study handouts) and for cross-checks against the source-language tiers. Currently loaded: Pentateuch (GEN EXO LEV NUM DEU), Joshua, Judges, Ruth, 1–2 Samuel, 1–2 Kings, 1–2 Chronicles, Ezra, Nehemiah, Esther, Job, Psalms, Isaiah, Jeremiah, and all four Gospels + Acts.",
+    "words": "26 docs",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "A",
+    "kind": "collection"
+  },
+  {
+    "id": "auth-cyprian",
+    "title": "Cyprian",
+    "author": "Cyprian",
+    "dates": "of Carthage · d. 258",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "99 works · 297K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-tertullian",
+    "title": "Tertullian",
+    "author": "Tertullian",
+    "dates": "Carthage · c. 155–220",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "34 works · 638K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-origen-of-alexandria",
+    "title": "Origen of Alexandria",
+    "author": "Origen of Alexandria",
+    "dates": "c. 184–253",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "34 works · 536K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-clement-of-rome",
+    "title": "Clement of Rome",
+    "author": "Clement of Rome",
+    "dates": "late 1st c.",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "34 works · 282K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-clement-of-alexandria",
+    "title": "Clement of Alexandria",
+    "author": "Clement of Alexandria",
+    "dates": "c. 150–215",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "25 works · 378K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-irenaeus-of-lyon",
+    "title": "Irenaeus of Lyon",
+    "author": "Irenaeus of Lyon",
+    "dates": "c. 130–202",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "9 works · 296K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-justin-martyr",
+    "title": "Justin Martyr",
+    "author": "Justin Martyr",
+    "dates": "c. 100–165",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "9 works · 139K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-hippolytus-of-rome",
+    "title": "Hippolytus of Rome",
+    "author": "Hippolytus of Rome",
+    "dates": "c. 170–235",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "12 works · 244K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-methodius-of-olympus",
+    "title": "Methodius of Olympus",
+    "author": "Methodius of Olympus",
+    "dates": "d. 311",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "21 works · 100K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-ignatius-of-antioch",
+    "title": "Ignatius of Antioch",
+    "author": "Ignatius of Antioch",
+    "dates": "d. c. 108",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "19 works · 52K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-shepherd-of-hermas",
+    "title": "Shepherd of Hermas",
+    "author": "Shepherd of Hermas",
+    "dates": "2nd c. Rome",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "28 works · 86K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-hermas-d-samper-trans",
+    "title": "Hermas (D. Samper trans.)",
+    "author": "Hermas (D. Samper trans.)",
+    "dates": "Catalan edition",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "3 works · 98K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-arnobius-of-sicca",
+    "title": "Arnobius of Sicca",
+    "author": "Arnobius of Sicca",
+    "dates": "d. c. 330",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "8 works · 122K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-apostolic-constitutions",
+    "title": "Apostolic Constitutions",
+    "author": "Apostolic Constitutions",
+    "dates": "c. 380 compilation",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "9 works · 110K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-aristides-the-philosopher",
+    "title": "Aristides the Philosopher",
+    "author": "Aristides the Philosopher",
+    "dates": "2nd c. Athens",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "9 works · 47K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-dionysius-of-alexandria",
+    "title": "Dionysius of Alexandria",
+    "author": "Dionysius of Alexandria",
+    "dates": "d. c. 264",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "10 works · 44K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-tatian-the-assyrian",
+    "title": "Tatian the Assyrian",
+    "author": "Tatian the Assyrian",
+    "dates": "c. 120–180",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "2 works · 96K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-novatian",
+    "title": "Novatian",
+    "author": "Novatian",
+    "dates": "Rome · mid-3rd c.",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "2 works · 40K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-athenagoras-of-athens",
+    "title": "Athenagoras of Athens",
+    "author": "Athenagoras of Athens",
+    "dates": "late 2nd c.",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "2 works · 33K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-theophilus-of-antioch",
+    "title": "Theophilus of Antioch",
+    "author": "Theophilus of Antioch",
+    "dates": "late 2nd c.",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "3 works · 32K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-commodian",
+    "title": "Commodian",
+    "author": "Commodian",
+    "dates": "3rd c. Latin poet",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "3 works · 33K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-victorinus-of-pettau",
+    "title": "Victorinus of Pettau",
+    "author": "Victorinus of Pettau",
+    "dates": "d. 303/304",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "2 works · 18K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-polycarp-of-smyrna",
+    "title": "Polycarp of Smyrna",
+    "author": "Polycarp of Smyrna",
+    "dates": "d. c. 155",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "2 works · 8K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-papias-of-hierapolis",
+    "title": "Papias of Hierapolis",
+    "author": "Papias of Hierapolis",
+    "dates": "c. 60–130",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "3 works · 15K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-julius-africanus",
+    "title": "Julius Africanus",
+    "author": "Julius Africanus",
+    "dates": "c. 160–240",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "4 works · 14K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-didache",
+    "title": "Didache",
+    "author": "Didache",
+    "dates": "late 1st / early 2nd c.",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "1 works · 7K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-epistle-of-barnabas",
+    "title": "Epistle of Barnabas",
+    "author": "Epistle of Barnabas",
+    "dates": "c. 70–132",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "1 works · 14K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-epistle-to-diognetus",
+    "title": "Epistle to Diognetus",
+    "author": "Epistle to Diognetus",
+    "dates": "2nd c. apologetic",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "1 works · 5K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "auth-caius-presbyter-of-rome",
+    "title": "Caius Presbyter of Rome",
+    "author": "Caius Presbyter of Rome",
+    "dates": "late 2nd / early 3rd c.",
+    "tradition": "patristic",
+    "collection": "Pre-Nicene Fathers · Named Authors",
+    "words": "1 works · 3K",
+    "langs": [
+      "GRC",
+      "LAT",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "✠",
+    "kind": "author"
+  },
+  {
+    "id": "parabiblical-testament-of-reuben",
+    "title": "Testament of Reuben",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Ruben · Ruben",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-simeon",
+    "title": "Testament of Simeon",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Simeó",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-levi",
+    "title": "Testament of Levi",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Leví · Aramaic Levi Document",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-judah",
+    "title": "Testament of Judah",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Judà",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-issachar",
+    "title": "Testament of Issachar",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Issacar",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-zebulun",
+    "title": "Testament of Zebulun",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Zabuló",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-dan",
+    "title": "Testament of Dan",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Dan",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-naphtali",
+    "title": "Testament of Naphtali",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Neftalí · incl. 4Q215",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-gad",
+    "title": "Testament of Gad",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Gad",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-asher",
+    "title": "Testament of Asher",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Aser",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-joseph",
+    "title": "Testament of Joseph",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Josep",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-benjamin",
+    "title": "Testament of Benjamin",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Benjamí",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-kohath",
+    "title": "Testament of Kohath",
+    "author": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "dates": "Qahat · 4Q542",
+    "tradition": "parabiblical",
+    "collection": "Patriarchal Testaments (T12P) — complete in Greek + Catalan + English",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-1-enoch-r-h-charles-trans",
+    "title": "1 Enoch (R.H. Charles trans.)",
+    "author": "Enochic Literature",
+    "dates": "Book of the Watchers &amp; more",
+    "tradition": "parabiblical",
+    "collection": "Enochic Literature",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-1-enoch-ge-ez-ethiopic",
+    "title": "1 Enoch — Ge'ez (Ethiopic)",
+    "author": "Enochic Literature",
+    "dates": "primary textual witness",
+    "tradition": "parabiblical",
+    "collection": "Enochic Literature",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-1-enoch-greek-text",
+    "title": "1 Enoch — Greek Text",
+    "author": "Enochic Literature",
+    "dates": "Codex Panopolitanus &amp; fragments",
+    "tradition": "parabiblical",
+    "collection": "Enochic Literature",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-book-of-giants",
+    "title": "Book of Giants",
+    "author": "Enochic Literature",
+    "dates": "Qumran fragments + Manichaean",
+    "tradition": "parabiblical",
+    "collection": "Enochic Literature",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-genesis-apocryphon-1qapgen",
+    "title": "Genesis Apocryphon (1QapGen)",
+    "author": "Enochic Literature",
+    "dates": "Aramaic · Cave 1",
+    "tradition": "parabiblical",
+    "collection": "Enochic Literature",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-apocryphon-of-genesis-lamech",
+    "title": "Apocryphon of Genesis — Lamech",
+    "author": "Enochic Literature",
+    "dates": "Lemec",
+    "tradition": "parabiblical",
+    "collection": "Enochic Literature",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-wisdom-of-solomon",
+    "title": "Wisdom of Solomon",
+    "author": "Wisdom &amp; Psalms",
+    "dates": "Greek · 1st c. BCE Alexandria",
+    "tradition": "parabiblical",
+    "collection": "Wisdom &amp; Psalms",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-sirach-ecclesiasticus",
+    "title": "Sirach (Ecclesiasticus)",
+    "author": "Wisdom &amp; Psalms",
+    "dates": "Ben Sira · c. 180 BCE",
+    "tradition": "parabiblical",
+    "collection": "Wisdom &amp; Psalms",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-psalms-of-solomon",
+    "title": "Psalms of Solomon",
+    "author": "Wisdom &amp; Psalms",
+    "dates": "Greek · 1st c. BCE Jerusalem",
+    "tradition": "parabiblical",
+    "collection": "Wisdom &amp; Psalms",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "patristic-odes-of-solomon",
+    "title": "Odes of Solomon",
+    "author": "Early Christian Hymnody",
+    "dates": "Syriac · 1st–2nd c. CE",
+    "tradition": "patristic",
+    "collection": "Early Christian Hymnody",
+    "words": "—",
+    "langs": [
+      "SYR",
+      "GRC",
+      "EN",
+      "CAT"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-4-ezra-2-esdras",
+    "title": "4 Ezra (2 Esdras)",
+    "author": "Apocalyptic &amp; Baruchic",
+    "dates": "late 1st c. CE",
+    "tradition": "parabiblical",
+    "collection": "Apocalyptic &amp; Baruchic",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-2-baruch",
+    "title": "2 Baruch",
+    "author": "Apocalyptic &amp; Baruchic",
+    "dates": "Syriac Apocalypse of Baruch",
+    "tradition": "parabiblical",
+    "collection": "Apocalyptic &amp; Baruchic",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-3-baruch",
+    "title": "3 Baruch",
+    "author": "Apocalyptic &amp; Baruchic",
+    "dates": "Greek Apocalypse of Baruch",
+    "tradition": "parabiblical",
+    "collection": "Apocalyptic &amp; Baruchic",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-4-baruch",
+    "title": "4 Baruch",
+    "author": "Apocalyptic &amp; Baruchic",
+    "dates": "Paraleipomena of Jeremiah",
+    "tradition": "parabiblical",
+    "collection": "Apocalyptic &amp; Baruchic",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-apocalypse-of-abraham",
+    "title": "Apocalypse of Abraham",
+    "author": "Apocalyptic &amp; Baruchic",
+    "dates": "Slavonic · 1st–2nd c.",
+    "tradition": "parabiblical",
+    "collection": "Apocalyptic &amp; Baruchic",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-ascension-martyrdom-of-isaiah",
+    "title": "Ascension/Martyrdom of Isaiah",
+    "author": "Apocalyptic &amp; Baruchic",
+    "dates": "Ge'ez · composite",
+    "tradition": "parabiblical",
+    "collection": "Apocalyptic &amp; Baruchic",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-ladder-of-jacob",
+    "title": "Ladder of Jacob",
+    "author": "Apocalyptic &amp; Baruchic",
+    "dates": "Slavonic",
+    "tradition": "parabiblical",
+    "collection": "Apocalyptic &amp; Baruchic",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-abraham",
+    "title": "Testament of Abraham",
+    "author": "Testaments beyond T12P &amp; Other",
+    "dates": "Recensions A &amp; B",
+    "tradition": "parabiblical",
+    "collection": "Testaments beyond T12P &amp; Other",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-job",
+    "title": "Testament of Job",
+    "author": "Testaments beyond T12P &amp; Other",
+    "dates": "Greek · 1st c. BCE/CE",
+    "tradition": "parabiblical",
+    "collection": "Testaments beyond T12P &amp; Other",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-testament-of-solomon",
+    "title": "Testament of Solomon",
+    "author": "Testaments beyond T12P &amp; Other",
+    "dates": "demonology · 1st–3rd c.",
+    "tradition": "parabiblical",
+    "collection": "Testaments beyond T12P &amp; Other",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-vita-adae-et-evae",
+    "title": "Vita Adae et Evae",
+    "author": "Testaments beyond T12P &amp; Other",
+    "dates": "Life of Adam and Eve",
+    "tradition": "parabiblical",
+    "collection": "Testaments beyond T12P &amp; Other",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-joseph-and-asenath",
+    "title": "Joseph and Asenath",
+    "author": "Testaments beyond T12P &amp; Other",
+    "dates": "Greek romance · 1st c.",
+    "tradition": "parabiblical",
+    "collection": "Testaments beyond T12P &amp; Other",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-book-of-jubilees",
+    "title": "Book of Jubilees",
+    "author": "Testaments beyond T12P &amp; Other",
+    "dates": "50 chapters · Ge'ez complete",
+    "tradition": "parabiblical",
+    "collection": "Testaments beyond T12P &amp; Other",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "parabiblical-book-of-gad-the-seer",
+    "title": "Book of Gad the Seer",
+    "author": "Testaments beyond T12P &amp; Other",
+    "dates": "1 Chr 29:29 reference",
+    "tradition": "parabiblical",
+    "collection": "Testaments beyond T12P &amp; Other",
+    "words": "—",
+    "langs": [
+      "GRC",
+      "GEZ",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "⭒",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-community-rule-serekh-hayahad",
+    "title": "Community Rule (Serekh HaYahad)",
+    "author": "Community Rules &amp; Legal Texts",
+    "dates": "1QS · Zadokite charter",
+    "tradition": "qumran",
+    "collection": "Community Rules &amp; Legal Texts",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-damascus-document",
+    "title": "Damascus Document",
+    "author": "Community Rules &amp; Legal Texts",
+    "dates": "CD · covenant community rule",
+    "tradition": "qumran",
+    "collection": "Community Rules &amp; Legal Texts",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-rule-of-the-congregation",
+    "title": "Rule of the Congregation",
+    "author": "Community Rules &amp; Legal Texts",
+    "dates": "1QSa · eschatological assembly",
+    "tradition": "qumran",
+    "collection": "Community Rules &amp; Legal Texts",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-rule-of-blessings",
+    "title": "Rule of Blessings",
+    "author": "Community Rules &amp; Legal Texts",
+    "dates": "1QSb",
+    "tradition": "qumran",
+    "collection": "Community Rules &amp; Legal Texts",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-war-scroll-milhamah",
+    "title": "War Scroll (Milhamah)",
+    "author": "War &amp; Eschatology",
+    "dates": "1QM · final war of light vs darkness",
+    "tradition": "qumran",
+    "collection": "War &amp; Eschatology",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-war-scroll-recension",
+    "title": "War Scroll Recension",
+    "author": "War &amp; Eschatology",
+    "dates": "4QMa · shorter parallel",
+    "tradition": "qumran",
+    "collection": "War &amp; Eschatology",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-sefer-hamilhamah",
+    "title": "Sefer HaMilhamah",
+    "author": "War &amp; Eschatology",
+    "dates": "War Rule · 4Q285 etc.",
+    "tradition": "qumran",
+    "collection": "War &amp; Eschatology",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-florilegium-eschatological-midrash",
+    "title": "Florilegium (Eschatological Midrash)",
+    "author": "War &amp; Eschatology",
+    "dates": "4QFlor · messianic exegesis",
+    "tradition": "qumran",
+    "collection": "War &amp; Eschatology",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-messianic-apocalypse",
+    "title": "Messianic Apocalypse",
+    "author": "War &amp; Eschatology",
+    "dates": "4Q521",
+    "tradition": "qumran",
+    "collection": "War &amp; Eschatology",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-thanksgiving-hymns-hodayot",
+    "title": "Thanksgiving Hymns (Hodayot)",
+    "author": "Hymns, Liturgy, Commentary",
+    "dates": "1QH · first-person prayers",
+    "tradition": "qumran",
+    "collection": "Hymns, Liturgy, Commentary",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-songs-of-the-sabbath-sacrifice",
+    "title": "Songs of the Sabbath Sacrifice",
+    "author": "Hymns, Liturgy, Commentary",
+    "dates": "Shirot Olat HaShabbat · 4Q400–407",
+    "tradition": "qumran",
+    "collection": "Hymns, Liturgy, Commentary",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-melchizedek-scroll",
+    "title": "Melchizedek Scroll",
+    "author": "Hymns, Liturgy, Commentary",
+    "dates": "11Q13 · Jubilee/atonement midrash",
+    "tradition": "qumran",
+    "collection": "Hymns, Liturgy, Commentary",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-beatitudes-4qbeat",
+    "title": "Beatitudes (4QBeat)",
+    "author": "Hymns, Liturgy, Commentary",
+    "dates": "wisdom-beatitudinal text",
+    "tradition": "qumran",
+    "collection": "Hymns, Liturgy, Commentary",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "qumran-commentary-on-genesis-a",
+    "title": "Commentary on Genesis A",
+    "author": "Hymns, Liturgy, Commentary",
+    "dates": "4Q252 · pesher",
+    "tradition": "qumran",
+    "collection": "Hymns, Liturgy, Commentary",
+    "words": "—",
+    "langs": [
+      "HEB",
+      "ARC",
+      "EN"
+    ],
+    "tier": "Scholarly",
+    "glyph": "ק",
+    "kind": "work"
+  },
+  {
+    "id": "vern-g-nesi",
+    "title": "Gènesi",
+    "author": "Modern translation",
+    "dates": "GEN · 50 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "36K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "G",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-xode",
+    "title": "Èxode",
+    "author": "Modern translation",
+    "dates": "EXO · 40 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "30K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "È",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-lev-tic",
+    "title": "Levític",
+    "author": "Modern translation",
+    "dates": "LEV · 27 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "21K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "L",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-nombres",
+    "title": "Nombres",
+    "author": "Modern translation",
+    "dates": "NUM · 36 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "29K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "N",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-deuteronomi",
+    "title": "Deuteronomi",
+    "author": "Modern translation",
+    "dates": "DEU · 34 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "26K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "D",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-josu",
+    "title": "Josuè",
+    "author": "Modern translation",
+    "dates": "JOS · 24 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "17K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "J",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-jutges",
+    "title": "Jutges",
+    "author": "Modern translation",
+    "dates": "JDG · 21 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "18K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "J",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-rut",
+    "title": "Rut",
+    "author": "Modern translation",
+    "dates": "RUT · 4 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "2K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "R",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-1-samuel",
+    "title": "1 Samuel",
+    "author": "Modern translation",
+    "dates": "1SA · 31 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "23K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "1",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-2-samuel",
+    "title": "2 Samuel",
+    "author": "Modern translation",
+    "dates": "2SA · 24 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "19K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "2",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-1-reis",
+    "title": "1 Reis",
+    "author": "Modern translation",
+    "dates": "1KI · 22 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "23K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "1",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-2-reis",
+    "title": "2 Reis",
+    "author": "Modern translation",
+    "dates": "2KI · 25 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "22K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "2",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-1-cr-niques",
+    "title": "1 Cròniques",
+    "author": "Modern translation",
+    "dates": "1CH · 29 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "19K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "1",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-2-cr-niques",
+    "title": "2 Cròniques",
+    "author": "Modern translation",
+    "dates": "2CH · 36 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "25K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "2",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-esdres",
+    "title": "Esdres",
+    "author": "Modern translation",
+    "dates": "EZR · 10 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "7K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "E",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-nehemies",
+    "title": "Nehemies",
+    "author": "Modern translation",
+    "dates": "NEH · 13 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "10K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "N",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-ester",
+    "title": "Ester",
+    "author": "Modern translation",
+    "dates": "EST · 10 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "6K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "E",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-job",
+    "title": "Job",
+    "author": "Modern translation",
+    "dates": "JOB · 42 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "17K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "J",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-salms",
+    "title": "Salms",
+    "author": "Modern translation",
+    "dates": "PSA · 150 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "37K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "S",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-isa-es",
+    "title": "Isaïes",
+    "author": "Modern translation",
+    "dates": "ISA · 66 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "34K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "I",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-jeremies",
+    "title": "Jeremies",
+    "author": "Modern translation",
+    "dates": "JER · 52 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "39K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "J",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-mateu",
+    "title": "Mateu",
+    "author": "Modern translation",
+    "dates": "MAT · 28 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "22K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "M",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-marc",
+    "title": "Marc",
+    "author": "Modern translation",
+    "dates": "MRK · 16 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "14K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "M",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-lluc",
+    "title": "Lluc",
+    "author": "Modern translation",
+    "dates": "LUK · 24 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "24K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "L",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-joan",
+    "title": "Joan",
+    "author": "Modern translation",
+    "dates": "JHN · 21 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "18K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "J",
+    "kind": "bible"
+  },
+  {
+    "id": "vern-fets-dels-ap-stols",
+    "title": "Fets dels Apòstols",
+    "author": "Modern translation",
+    "dates": "ACT · 28 ch.",
+    "tradition": "vernacular",
+    "collection": "Vernacular Reference",
+    "words": "23K",
+    "langs": [
+      "EN"
+    ],
+    "tier": "Reading",
+    "glyph": "F",
+    "kind": "bible"
+  }
+]

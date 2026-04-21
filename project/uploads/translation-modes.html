@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Translation Modes · Analytical Bible Translation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f13;
+    --panel: #171920;
+    --panel-raised: #1d2028;
+    --rule: #2a2e38;
+    --rule-soft: #1f232b;
+    --text: #ece8df;
+    --text-dim: #9ba29f;
+    --text-faint: #5e6670;
+
+    /* Mode accents — each mode has its own color signature */
+    --mode-a: #5b7aa8;      /* blue — industrial/pipeline */
+    --mode-b: #d4a24c;      /* amber — scholarly/apparatus */
+    --mode-c: #7a9579;      /* sage — readable/flowing */
+    --crimson: #b8443a;
+    --parchment: #e8dcc4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding: 3rem 1.5rem;
+    background-image:
+      radial-gradient(ellipse 1000px 500px at 20% -10%, rgba(212, 162, 76, 0.05), transparent 60%),
+      radial-gradient(ellipse 900px 450px at 100% 50%, rgba(122, 149, 121, 0.04), transparent 60%),
+      radial-gradient(ellipse 900px 450px at 0% 100%, rgba(91, 122, 168, 0.04), transparent 60%);
+  }
+
+  /* Film grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.3;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  /* ═══════════ HEADER ═══════════ */
+
+  header {
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--mode-b);
+    font-weight: 300;
+  }
+
+  .lede {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+    max-width: 700px;
+  }
+
+  .lede em {
+    color: var(--parchment);
+    font-style: italic;
+  }
+
+  /* ═══════════ MODE CARDS ═══════════ */
+
+  .modes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .mode {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mode[data-mode="a"] { border-top: 3px solid var(--mode-a); }
+  .mode[data-mode="b"] { border-top: 3px solid var(--mode-b); }
+  .mode[data-mode="c"] { border-top: 3px solid var(--mode-c); }
+
+  .mode-head {
+    padding: 1.5rem 1.5rem 1.25rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .mode-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid currentColor;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+  }
+
+  .mode[data-mode="a"] .mode-badge { color: var(--mode-a); }
+  .mode[data-mode="b"] .mode-badge { color: var(--mode-b); }
+  .mode[data-mode="c"] .mode-badge { color: var(--mode-c); }
+
+  .mode-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin-bottom: 0.35rem;
+  }
+
+  .mode-subtitle {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.98rem;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  .mode-body {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .mode-row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  .mode-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    padding-top: 0.15rem;
+  }
+
+  .mode-value {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .mode-value code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    background: var(--bg);
+    padding: 0.08rem 0.35rem;
+    border: 1px solid var(--rule);
+    color: var(--parchment);
+  }
+
+  .mode-value em {
+    font-style: italic;
+    color: var(--text-dim);
+  }
+
+  .mode-status {
+    margin-top: auto;
+    padding: 0.75rem 1rem;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot.live { background: var(--mode-c); box-shadow: 0 0 8px var(--mode-c); }
+  .dot.pending { background: var(--mode-a); opacity: 0.5; }
+
+  /* ═══════════ CENTER: WHEN TO USE WHICH ═══════════ */
+
+  .decision {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 2rem 2.5rem;
+    margin-bottom: 3.5rem;
+    position: relative;
+  }
+
+  .decision::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 50%;
+    background: linear-gradient(180deg, var(--mode-b), transparent);
+  }
+
+  .decision-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--mode-b);
+    margin-bottom: 1.25rem;
+  }
+
+  .decision h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 1.7rem;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .decision-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .decision-col {
+    padding: 1.25rem;
+    background: var(--bg);
+    border: 1px solid var(--rule-soft);
+    border-left: 2px solid var(--text-faint);
+  }
+
+  .decision-col[data-mode="a"] { border-left-color: var(--mode-a); }
+  .decision-col[data-mode="b"] { border-left-color: var(--mode-b); }
+  .decision-col[data-mode="c"] { border-left-color: var(--mode-c); }
+
+  .decision-col h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .decision-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .decision-col li {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    padding: 0.35rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.45;
+  }
+
+  .decision-col li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--text-faint);
+    font-weight: 600;
+  }
+
+  /* ═══════════ FOUR LAYERS (Mode B detail) ═══════════ */
+
+  .layers-section {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--mode-b);
+    letter-spacing: 0.18em;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 1.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section-sub {
+    margin-left: auto;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--text-faint);
+    font-size: 0.9rem;
+  }
+
+  .layers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .layer {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 1.25rem;
+    position: relative;
+  }
+
+  .layer-num {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--mode-b);
+    margin-bottom: 0.5rem;
+  }
+
+  .layer-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+  }
+
+  .layer-desc {
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .layer-src {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--text-faint);
+    padding-top: 0.75rem;
+    border-top: 1px dotted var(--rule);
+    line-height: 1.5;
+  }
+
+  .layer-src b {
+    color: var(--parchment);
+    font-weight: 500;
+  }
+
+  /* ═══════════ PIPELINE ═══════════ */
+
+  .pipeline-section {
+    margin-bottom: 3.5rem;
+  }
+
+  .pipeline {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 2rem;
+  }
+
+  .pipeline-head {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .pipe-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .pipe-step {
+    flex: 1;
+    min-width: 140px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    padding: 0.9rem 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  .pipe-step small {
+    display: block;
+    font-size: 0.66rem;
+    color: var(--text-faint);
+    letter-spacing: 0.08em;
+    font-weight: 300;
+  }
+
+  .pipe-arrow {
+    align-self: center;
+    color: var(--mode-b);
+    font-size: 1.2rem;
+  }
+
+  .pipe-step.out {
+    border-color: var(--mode-b);
+    color: var(--mode-b);
+  }
+
+  /* ═══════════ QA STRIP ═══════════ */
+
+  .qa {
+    background: linear-gradient(135deg, var(--panel) 0%, var(--panel-raised) 100%);
+    border: 1px solid var(--rule);
+    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .qa-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .qa-title small {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--mode-b);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.4rem;
+    font-weight: 400;
+  }
+
+  .qa-items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem 1.5rem;
+  }
+
+  .qa-item {
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .qa-item::before {
+    content: '✓';
+    color: var(--mode-c);
+    font-size: 0.85rem;
+  }
+
+  /* ═══════════ FOOTER ═══════════ */
+
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    letter-spacing: 0.12em;
+  }
+
+  footer .amber { color: var(--mode-b); }
+
+  /* ═══════════ RESPONSIVE ═══════════ */
+
+  @media (max-width: 980px) {
+    .modes { grid-template-columns: 1fr; }
+    .decision-grid { grid-template-columns: 1fr; }
+    .layers { grid-template-columns: repeat(2, 1fr); }
+    .qa { grid-template-columns: 1fr; }
+    .qa-items { grid-template-columns: 1fr; }
+    .section-sub { margin-left: 0; display: block; margin-top: 0.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .layers { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header>
+    <div class="eyebrow">analytical-bible-translation · skill reference</div>
+    <h1>Three <em>Modes</em> of Translation</h1>
+    <p class="lede">
+      When you ask for a translation, the skill operates in one of three modes.
+      Each serves a different audience, produces a different artifact, and pulls on
+      the library in a different way. <em>Pick the mode, or describe the outcome
+      and the skill picks for you.</em>
+    </p>
+  </header>
+
+  <!-- ═══════════ THREE MODE CARDS ═══════════ -->
+  <div class="modes">
+
+    <!-- MODE A -->
+    <article class="mode" data-mode="a">
+      <div class="mode-head">
+        <span class="mode-badge">MODE · A</span>
+        <h2 class="mode-title">Platform Production</h2>
+        <p class="mode-subtitle">the TANhub pipeline layer</p>
+      </div>
+      <div class="mode-body">
+        <div class="mode-row">
+          <span class="mode-label">INPUT</span>
+          <span class="mode-value">A pericope's <code>.usx</code> + genre file + author glossary + accumulative glossary + previous pericope context + variant data.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">OUTPUT</span>
+          <span class="mode-value">Translated USX with <code>zanal:word</code> namespace markup · Level 1 annotations JSON · glossary proposals JSON.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">AUDIENCE</span>
+          <span class="mode-value"><em>Machines.</em> Downstream TANhub scheduler, QA dashboards, publishing pipeline.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">RUN BY</span>
+          <span class="mode-value">The TANhub framework document + platform scheduler configuration.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">TYPICAL USE</span>
+          <span class="mode-value">Industrial translation of whole books, chapter by chapter, at scale. The full Bible into a new target language with morphological markup preserved.</span>
+        </div>
+        <div class="mode-status">
+          <span class="dot pending"></span>
+          NOT YET IMPLEMENTED · methodology encoded, awaiting pipeline build
+        </div>
+      </div>
+    </article>
+
+    <!-- MODE B -->
+    <article class="mode" data-mode="b">
+      <div class="mode-head">
+        <span class="mode-badge">MODE · B</span>
+        <h2 class="mode-title">Standalone Analysis</h2>
+        <p class="mode-subtitle">the full scholarly apparatus</p>
+      </div>
+      <div class="mode-body">
+        <div class="mode-row">
+          <span class="mode-label">INPUT</span>
+          <span class="mode-value">A Greek or Hebrew passage — any scope, NT, LXX, T12P, patristic, parabiblical.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">OUTPUT</span>
+          <span class="mode-value">A single <code>.md</code> (Obsidian-compatible) containing: pericope titles · base text identification · word-by-word analysis · four-layer apparatus · variants · "Where the Greek is stronger" · retranslation.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">AUDIENCE</span>
+          <span class="mode-value"><em>Scholars, exegetes, serious lay readers.</em> People who want to see the reasoning, not just the result.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">RUN BY</span>
+          <span class="mode-value">TANhub API calls for every claim — <code>/citations</code>, <code>/vocabulary</code>, <code>/search/semantic</code>, <code>/document</code>.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">TYPICAL USE</span>
+          <span class="mode-value">1 Thess 1:4–5 · Rom 8:28–30 · Jer 3:8 (LXX vs MT) · anything where "what does the Greek actually encode" is the real question.</span>
+        </div>
+        <div class="mode-status">
+          <span class="dot live"></span>
+          LIVE · this is the default for "analyze this passage"
+        </div>
+      </div>
+    </article>
+
+    <!-- MODE C -->
+    <article class="mode" data-mode="c">
+      <div class="mode-head">
+        <span class="mode-badge">MODE · C</span>
+        <h2 class="mode-title">Readable Translation</h2>
+        <p class="mode-subtitle">flow preserved, insights integrated</p>
+      </div>
+      <div class="mode-body">
+        <div class="mode-row">
+          <span class="mode-label">INPUT</span>
+          <span class="mode-value">A Greek or Hebrew passage. Same library access as Mode B.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">OUTPUT</span>
+          <span class="mode-value">A <code>.md</code> or <code>.docx</code> suitable for reading aloud or sharing. Readable text first, with highlighted phrases where the Greek is stronger and integrated note-boxes that don't interrupt flow.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">AUDIENCE</span>
+          <span class="mode-value"><em>Non-specialists, study groups, thoughtful readers.</em> Cognitive load is lower; key insights still land.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">RUN BY</span>
+          <span class="mode-value">Same API sweep as Mode B, but the apparatus is subordinated to the translation instead of standing alongside it.</span>
+        </div>
+        <div class="mode-row">
+          <span class="mode-label">TYPICAL USE</span>
+          <span class="mode-value">Publius articles · Substack drafts · "give me this passage in Catalan with footnotes that don't overwhelm" · study-group handouts.</span>
+        </div>
+        <div class="mode-status">
+          <span class="dot live"></span>
+          LIVE · opt in by asking for "readable" or "flowing"
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <!-- ═══════════ DECISION HELPER ═══════════ -->
+  <div class="decision">
+    <div class="decision-label">HOW TO PICK</div>
+    <h2>Which mode do I want?</h2>
+    <div class="decision-grid">
+      <div class="decision-col" data-mode="a">
+        <h4>Pick A when…</h4>
+        <ul>
+          <li>You're feeding a downstream system, not a reader</li>
+          <li>You need USX out, not markdown</li>
+          <li>You want morphological markup preserved for translation workflows</li>
+          <li>You're running the TANhub pipeline at scale</li>
+        </ul>
+      </div>
+      <div class="decision-col" data-mode="b">
+        <h4>Pick B when…</h4>
+        <ul>
+          <li>You need to see the reasoning, not just the conclusion</li>
+          <li>The question is "what does the Greek actually encode here?"</li>
+          <li>You want patristic reception, LXX/MT divergences, DSS parallels</li>
+          <li>The output is going to Obsidian for later study</li>
+        </ul>
+      </div>
+      <div class="decision-col" data-mode="c">
+        <h4>Pick C when…</h4>
+        <ul>
+          <li>You want readable text that still carries the insights</li>
+          <li>The output is for a Publius article, a sermon, or a study group</li>
+          <li>Cognitive load matters — the reader isn't a specialist</li>
+          <li>You're drafting for Substack or a printable handout</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ FOUR LAYERS ═══════════ -->
+  <section class="layers-section">
+    <div class="section-head">
+      <span class="section-num">MODE · B · DETAIL</span>
+      <h2 class="section-title">The Four-Layer Apparatus</h2>
+      <span class="section-sub">every significant word analyzed through these lenses</span>
+    </div>
+    <div class="layers">
+      <article class="layer">
+        <div class="layer-num">I.</div>
+        <h3 class="layer-name">Popular Use<br><small style="font-weight:300; color:var(--text-faint); font-style:italic; font-size:0.82rem;">1st century</small></h3>
+        <p class="layer-desc">
+          How a Greek speaker of the 1st century — one who had never heard of the Jesus
+          movement — used this word. The semantic starting point.
+        </p>
+        <div class="layer-src">
+          <b>Sources:</b> Egyptian papyri · inscriptions · non-Christian contemporaries
+        </div>
+      </article>
+      <article class="layer">
+        <div class="layer-num">II.</div>
+        <h3 class="layer-name">The Authors' Full Library<br><small style="font-weight:300; color:var(--text-faint); font-style:italic; font-size:0.82rem;">parabiblical base</small></h3>
+        <p class="layer-desc">
+          NT authors didn't read a 66-book canon. They read within a full library — Enoch,
+          T12P, Jubilees, Wisdom, Sirach, the Damascus Document, the Zadokite texts.
+        </p>
+        <div class="layer-src">
+          <b>Sources:</b> pseudepigrapha (87 docs) · qumran (34 docs) · targums
+        </div>
+      </article>
+      <article class="layer">
+        <div class="layer-num">III.</div>
+        <h3 class="layer-name">Pre-Nicene Witnesses<br><small style="font-weight:300; color:var(--text-faint); font-style:italic; font-size:0.82rem;">before AD 325</small></h3>
+        <p class="layer-desc">
+          How the earliest fathers read, cited, or translated this specific passage —
+          before later councils fixed the categories. Interpretive AND textual witness.
+        </p>
+        <div class="layer-src">
+          <b>Sources:</b> Justin · Irenaeus · Tertullian · Clement · Origen · Cyprian
+        </div>
+      </article>
+      <article class="layer">
+        <div class="layer-num">IV.</div>
+        <h3 class="layer-name">Textual Variants<br><small style="font-weight:300; color:var(--text-faint); font-style:italic; font-size:0.82rem;">where witnesses diverge</small></h3>
+        <p class="layer-desc">
+          Where THGNT and parallel sources split — Bezae, Peshitta, Vetus Syra,
+          Vetus Latina, Majority. Classified from trivial to theologically significant.
+        </p>
+        <div class="layer-src">
+          <b>Sources:</b> THGNT apparatus · Bezae · Syriac · Latin traditions
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══════════ PIPELINE ═══════════ -->
+  <section class="pipeline-section">
+    <div class="section-head">
+      <span class="section-num">MODE · B · PIPELINE</span>
+      <h2 class="section-title">What Happens When You Submit a Passage</h2>
+      <span class="section-sub">six API sweeps before a word is written</span>
+    </div>
+    <div class="pipeline">
+      <div class="pipeline-head">
+        a Greek or Hebrew passage is submitted →
+      </div>
+      <div class="pipe-flow">
+        <div class="pipe-step">API reachable<small>/stats</small></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">Citation sweep<small>/citations</small></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">Vocabulary sweep<small>/vocabulary</small></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">Variant sweep<small>/search</small></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">Parabiblical pass<small>pseudepigrapha + qumran</small></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">Semantic discovery<small>/search/semantic</small></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step">Document retrieval<small>/document/by-path</small></div>
+        <div class="pipe-arrow">›</div>
+        <div class="pipe-step out">WRITE<small>grounded output</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ QA STRIP ═══════════ -->
+  <section>
+    <div class="section-head">
+      <span class="section-num">ALL MODES</span>
+      <h2 class="section-title">Pre-Output QA</h2>
+      <span class="section-sub">mandatory before delivery</span>
+    </div>
+    <div class="qa">
+      <div class="qa-title">
+        <small>UNIVERSAL + LANGUAGE-SPECIFIC</small>
+        Nothing ships without a QA stamp.
+      </div>
+      <div class="qa-items">
+        <div class="qa-item">Every verse in requested range present</div>
+        <div class="qa-item">Base text consistent throughout</div>
+        <div class="qa-item">Pericope titles content-based, no verse numbers</div>
+        <div class="qa-item">Witness tags: [VERIFIED] / [SYNTHESIS] / [CONTESTED]</div>
+        <div class="qa-item">Double-register terms identified, both registers named</div>
+        <div class="qa-item">Bezae-specific verb audit when applicable</div>
+        <div class="qa-item">Catalan output: zero castellanismes, zero English leaks</div>
+        <div class="qa-item">Catalan proper names normalized (Pau · Ireneu · Climent)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <span>ANALYTICAL-BIBLE-TRANSLATION · v.current</span>
+    <span class="amber">❦</span>
+    <span>TANHUB · MMXXVI</span>
+  </footer>
+
+</div>
+</body>
+</html>

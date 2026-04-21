@@ -1,0 +1,741 @@
+[
+  {
+    "id": "hebrew",
+    "tradClass": "hebrew",
+    "tag": "I · HEBREW BIBLE · ARAMAIC",
+    "titleMain": "The Hebrew Scriptures",
+    "titleEm": "with Aramaic witnesses",
+    "docsN": "92 docs",
+    "wordsN": "5.94M",
+    "colls": [
+      {
+        "name": "Translators Amalgamated Hebrew OT (TAHOT)",
+        "desc": "Composite Hebrew OT with morphological tagging, prepared for Bible translators.",
+        "docs": "4 docs"
+      },
+      {
+        "name": "Westminster Leningrad Codex (MorphHB)",
+        "desc": "Hebrew Bible from Codex Leningradensis with morphological tagging.",
+        "docs": "39 docs"
+      },
+      {
+        "name": "Targum Onkelos (Pentateuch)",
+        "desc": "Aramaic translation/paraphrase of the Pentateuch attributed to Onkelos (1st–2nd c. CE).",
+        "docs": "5 docs"
+      },
+      {
+        "name": "DSS Variants",
+        "desc": "Dead Sea Scrolls textual variants compared against the Masoretic Text.",
+        "docs": "8 docs"
+      },
+      {
+        "name": "BHSA Hebrew",
+        "desc": "Biblia Hebraica Stuttgartensia Amstelodamensis — Hebrew Bible with linguistic annotation.",
+        "docs": "1 doc"
+      },
+      {
+        "name": "Targums",
+        "desc": "Aramaic translations and paraphrases of Hebrew Scripture.",
+        "docs": "1 doc"
+      }
+    ],
+    "authors": [],
+    "workGroups": []
+  },
+  {
+    "id": "greek",
+    "tradClass": "greek",
+    "tag": "II · GREEK NEW TESTAMENT",
+    "titleMain": "The Greek New Testament",
+    "titleEm": "five editions + apparatus + Peshitta",
+    "docsN": "139 docs",
+    "wordsN": "6.80M",
+    "colls": [
+      {
+        "name": "Translators Amalgamated Greek NT (TAGNT)",
+        "desc": "Composite Greek NT with morphological tagging, prepared for Bible translators.",
+        "docs": "2 docs"
+      },
+      {
+        "name": "THGNT (Greek NT)",
+        "desc": "Tyndale House Greek New Testament — diplomatic edition based on the earliest manuscripts.",
+        "docs": "2 docs"
+      },
+      {
+        "name": "MorphGNT SBLGNT Edition",
+        "desc": "SBL Greek New Testament with full morphological parsing.",
+        "docs": "27 docs"
+      },
+      {
+        "name": "NT Critical Apparatus",
+        "desc": "Critical apparatus for the Greek New Testament — variant readings across manuscripts.",
+        "docs": "27 docs"
+      },
+      {
+        "name": "Byzantine Greek New Testament",
+        "desc": "Greek NT in the Byzantine textual tradition (majority text). Ed. Robinson-Pierpont.",
+        "docs": "27 docs"
+      },
+      {
+        "name": "Tyndale House Greek NT (THGNT, per-book)",
+        "desc": "Per-book editions of the THGNT — diplomatic edition based on the earliest manuscripts.",
+        "docs": "27 docs"
+      },
+      {
+        "name": "Peshitta (Syriac New Testament)",
+        "desc": "Syriac NT — the standard Bible of Syriac-speaking Christianity.",
+        "docs": "27 docs"
+      }
+    ],
+    "authors": [],
+    "workGroups": []
+  },
+  {
+    "id": "lxx",
+    "tradClass": "latin",
+    "tag": "III · SEPTUAGINT · VULGATE · VETUS LATINA",
+    "titleMain": "The Bible of the Early Church",
+    "titleEm": "Greek OT + Latin tradition",
+    "docsN": "254 docs",
+    "wordsN": "8.57M",
+    "colls": [
+      {
+        "name": "LXX Morphology",
+        "desc": "Septuagint with morphological tagging for grammatical analysis.",
+        "docs": "5 docs"
+      },
+      {
+        "name": "Septuagint (LXX) — Swete Edition",
+        "desc": "H.B. Swete's edition of the Septuagint (1894), based primarily on Codex Vaticanus.",
+        "docs": "60 docs"
+      },
+      {
+        "name": "Septuagint (LXX)",
+        "desc": "Greek translation of the Hebrew Old Testament — the Bible of the early church.",
+        "docs": "61 docs"
+      },
+      {
+        "name": "LXX Nathan's Edition",
+        "desc": "Nathan's edition of the Septuagint.",
+        "docs": "56 docs"
+      },
+      {
+        "name": "Vulgate",
+        "desc": "Jerome's Latin translation of the Bible (4th–5th c.) — the standard Bible of the Western church for over a millennium.",
+        "docs": "70 docs"
+      },
+      {
+        "name": "Vetus Latina",
+        "desc": "Old Latin Bible translations predating Jerome's Vulgate (2nd–3rd c.).",
+        "docs": "1 doc"
+      }
+    ],
+    "authors": [],
+    "workGroups": []
+  },
+  {
+    "id": "patristic",
+    "tradClass": "patristic",
+    "tag": "IV · PRE-NICENE FATHERS",
+    "titleMain": "The Witness Layer",
+    "titleEm": "before AD 325 · 30+ named voices",
+    "docsN": "424 docs",
+    "wordsN": "4.47M",
+    "colls": [
+      {
+        "name": "pre-nicene (main corpus)",
+        "desc": "Pre-Nicene church fathers (before 325 CE) — Justin Martyr, Irenaeus, Tertullian, Clement of Alexandria, Origen, Cyprian, and other voices from the first three centuries.",
+        "docs": "391 docs"
+      },
+      {
+        "name": "Pre-Nicene Fathers (curated)",
+        "desc": "Curated selection of pre-Nicene homilies and treatises.",
+        "docs": "33 docs"
+      }
+    ],
+    "authors": [
+      {
+        "name": "Cyprian",
+        "dates": "of Carthage · d. 258",
+        "num": "99 · 297K"
+      },
+      {
+        "name": "Tertullian",
+        "dates": "Carthage · c. 155–220",
+        "num": "34 · 638K"
+      },
+      {
+        "name": "Origen of Alexandria",
+        "dates": "c. 184–253",
+        "num": "34 · 536K"
+      },
+      {
+        "name": "Clement of Rome",
+        "dates": "late 1st c.",
+        "num": "34 · 282K"
+      },
+      {
+        "name": "Clement of Alexandria",
+        "dates": "c. 150–215",
+        "num": "25 · 378K"
+      },
+      {
+        "name": "Irenaeus of Lyon",
+        "dates": "c. 130–202",
+        "num": "9 · 296K"
+      },
+      {
+        "name": "Justin Martyr",
+        "dates": "c. 100–165",
+        "num": "9 · 139K"
+      },
+      {
+        "name": "Hippolytus of Rome",
+        "dates": "c. 170–235",
+        "num": "12 · 244K"
+      },
+      {
+        "name": "Methodius of Olympus",
+        "dates": "d. 311",
+        "num": "21 · 100K"
+      },
+      {
+        "name": "Ignatius of Antioch",
+        "dates": "d. c. 108",
+        "num": "19 · 52K"
+      },
+      {
+        "name": "Shepherd of Hermas",
+        "dates": "2nd c. Rome",
+        "num": "28 · 86K"
+      },
+      {
+        "name": "Hermas (D. Samper trans.)",
+        "dates": "Catalan edition",
+        "num": "3 · 98K"
+      },
+      {
+        "name": "Arnobius of Sicca",
+        "dates": "d. c. 330",
+        "num": "8 · 122K"
+      },
+      {
+        "name": "Apostolic Constitutions",
+        "dates": "c. 380 compilation",
+        "num": "9 · 110K"
+      },
+      {
+        "name": "Aristides the Philosopher",
+        "dates": "2nd c. Athens",
+        "num": "9 · 47K"
+      },
+      {
+        "name": "Dionysius of Alexandria",
+        "dates": "d. c. 264",
+        "num": "10 · 44K"
+      },
+      {
+        "name": "Tatian the Assyrian",
+        "dates": "c. 120–180",
+        "num": "2 · 96K"
+      },
+      {
+        "name": "Novatian",
+        "dates": "Rome · mid-3rd c.",
+        "num": "2 · 40K"
+      },
+      {
+        "name": "Athenagoras of Athens",
+        "dates": "late 2nd c.",
+        "num": "2 · 33K"
+      },
+      {
+        "name": "Theophilus of Antioch",
+        "dates": "late 2nd c.",
+        "num": "3 · 32K"
+      },
+      {
+        "name": "Commodian",
+        "dates": "3rd c. Latin poet",
+        "num": "3 · 33K"
+      },
+      {
+        "name": "Victorinus of Pettau",
+        "dates": "d. 303/304",
+        "num": "2 · 18K"
+      },
+      {
+        "name": "Polycarp of Smyrna",
+        "dates": "d. c. 155",
+        "num": "2 · 8K"
+      },
+      {
+        "name": "Papias of Hierapolis",
+        "dates": "c. 60–130",
+        "num": "3 · 15K"
+      },
+      {
+        "name": "Julius Africanus",
+        "dates": "c. 160–240",
+        "num": "4 · 14K"
+      },
+      {
+        "name": "Didache",
+        "dates": "late 1st / early 2nd c.",
+        "num": "1 · 7K"
+      },
+      {
+        "name": "Epistle of Barnabas",
+        "dates": "c. 70–132",
+        "num": "1 · 14K"
+      },
+      {
+        "name": "Epistle to Diognetus",
+        "dates": "2nd c. apologetic",
+        "num": "1 · 5K"
+      },
+      {
+        "name": "Caius Presbyter of Rome",
+        "dates": "late 2nd / early 3rd c.",
+        "num": "1 · 3K"
+      }
+    ],
+    "workGroups": []
+  },
+  {
+    "id": "parabiblical",
+    "tradClass": "parabiblical",
+    "tag": "V · PARABIBLICAL · THE AUTHORS' FULL LIBRARY",
+    "titleMain": "What the NT Authors Read",
+    "titleEm": "preterocanonical scripture",
+    "docsN": "89 docs",
+    "wordsN": "533K",
+    "colls": [
+      {
+        "name": "pseudepigrapha (primary)",
+        "desc": "Preterocanonical texts — patriarchal testaments, 1 Enoch, Jubilees, and related writings received as authoritative scripture before any canonical list existed.",
+        "docs": "87 docs"
+      },
+      {
+        "name": "Pseudepigrapha (supplementary)",
+        "desc": "Additional preterocanonical materials and cross-references.",
+        "docs": "2 docs"
+      }
+    ],
+    "authors": [],
+    "workGroups": [
+      {
+        "label": "— Patriarchal Testaments (T12P) — complete in Greek + Catalan + English —",
+        "works": [
+          {
+            "name": "Testament of Reuben",
+            "meta": "Ruben · Ruben"
+          },
+          {
+            "name": "Testament of Simeon",
+            "meta": "Simeó"
+          },
+          {
+            "name": "Testament of Levi",
+            "meta": "Leví · Aramaic Levi Document"
+          },
+          {
+            "name": "Testament of Judah",
+            "meta": "Judà"
+          },
+          {
+            "name": "Testament of Issachar",
+            "meta": "Issacar"
+          },
+          {
+            "name": "Testament of Zebulun",
+            "meta": "Zabuló"
+          },
+          {
+            "name": "Testament of Dan",
+            "meta": "Dan"
+          },
+          {
+            "name": "Testament of Naphtali",
+            "meta": "Neftalí · incl. 4Q215"
+          },
+          {
+            "name": "Testament of Gad",
+            "meta": "Gad"
+          },
+          {
+            "name": "Testament of Asher",
+            "meta": "Aser"
+          },
+          {
+            "name": "Testament of Joseph",
+            "meta": "Josep"
+          },
+          {
+            "name": "Testament of Benjamin",
+            "meta": "Benjamí"
+          },
+          {
+            "name": "Testament of Kohath",
+            "meta": "Qahat · 4Q542"
+          }
+        ]
+      },
+      {
+        "label": "— Enochic Literature —",
+        "works": [
+          {
+            "name": "1 Enoch (R.H. Charles trans.)",
+            "meta": "Book of the Watchers &amp; more"
+          },
+          {
+            "name": "1 Enoch — Ge'ez (Ethiopic)",
+            "meta": "primary textual witness"
+          },
+          {
+            "name": "1 Enoch — Greek Text",
+            "meta": "Codex Panopolitanus &amp; fragments"
+          },
+          {
+            "name": "Book of Giants",
+            "meta": "Qumran fragments + Manichaean"
+          },
+          {
+            "name": "Genesis Apocryphon (1QapGen)",
+            "meta": "Aramaic · Cave 1"
+          },
+          {
+            "name": "Apocryphon of Genesis — Lamech",
+            "meta": "Lemec"
+          }
+        ]
+      },
+      {
+        "label": "— Wisdom &amp; Psalms —",
+        "works": [
+          {
+            "name": "Wisdom of Solomon",
+            "meta": "Greek · 1st c. BCE Alexandria"
+          },
+          {
+            "name": "Sirach (Ecclesiasticus)",
+            "meta": "Ben Sira · c. 180 BCE"
+          },
+          {
+            "name": "Psalms of Solomon",
+            "meta": "Greek · 1st c. BCE Jerusalem"
+          },
+          {
+            "name": "Odes of Solomon",
+            "meta": "early Syriac · 1st–2nd c."
+          }
+        ]
+      },
+      {
+        "label": "— Apocalyptic &amp; Baruchic —",
+        "works": [
+          {
+            "name": "4 Ezra (2 Esdras)",
+            "meta": "late 1st c. CE"
+          },
+          {
+            "name": "2 Baruch",
+            "meta": "Syriac Apocalypse of Baruch"
+          },
+          {
+            "name": "3 Baruch",
+            "meta": "Greek Apocalypse of Baruch"
+          },
+          {
+            "name": "4 Baruch",
+            "meta": "Paraleipomena of Jeremiah"
+          },
+          {
+            "name": "Apocalypse of Abraham",
+            "meta": "Slavonic · 1st–2nd c."
+          },
+          {
+            "name": "Ascension/Martyrdom of Isaiah",
+            "meta": "Ge'ez · composite"
+          },
+          {
+            "name": "Ladder of Jacob",
+            "meta": "Slavonic"
+          }
+        ]
+      },
+      {
+        "label": "— Testaments beyond T12P &amp; Other —",
+        "works": [
+          {
+            "name": "Testament of Abraham",
+            "meta": "Recensions A &amp; B"
+          },
+          {
+            "name": "Testament of Job",
+            "meta": "Greek · 1st c. BCE/CE"
+          },
+          {
+            "name": "Testament of Solomon",
+            "meta": "demonology · 1st–3rd c."
+          },
+          {
+            "name": "Vita Adae et Evae",
+            "meta": "Life of Adam and Eve"
+          },
+          {
+            "name": "Joseph and Asenath",
+            "meta": "Greek romance · 1st c."
+          },
+          {
+            "name": "Book of Jubilees",
+            "meta": "50 chapters · Ge'ez complete"
+          },
+          {
+            "name": "Book of Gad the Seer",
+            "meta": "1 Chr 29:29 reference"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qumran",
+    "tradClass": "qumran",
+    "tag": "VI · QUMRAN · DEAD SEA SCROLLS",
+    "titleMain": "The Zadokite Library",
+    "titleEm": "non-biblical · Hebrew &amp; Aramaic",
+    "docsN": "34 docs",
+    "wordsN": "87K",
+    "colls": [
+      {
+        "name": "qumran",
+        "desc": "Dead Sea Scrolls — non-biblical texts from the Zadokite settlement at Qumran. Transcription: Martin Abegg. Commentary: TANhub original summaries.",
+        "docs": "34 docs"
+      }
+    ],
+    "authors": [],
+    "workGroups": [
+      {
+        "label": "— Community Rules &amp; Legal Texts —",
+        "works": [
+          {
+            "name": "Community Rule (Serekh HaYahad)",
+            "meta": "1QS · Zadokite charter"
+          },
+          {
+            "name": "Damascus Document",
+            "meta": "CD · covenant community rule"
+          },
+          {
+            "name": "Rule of the Congregation",
+            "meta": "1QSa · eschatological assembly"
+          },
+          {
+            "name": "Rule of Blessings",
+            "meta": "1QSb"
+          }
+        ]
+      },
+      {
+        "label": "— War &amp; Eschatology —",
+        "works": [
+          {
+            "name": "War Scroll (Milhamah)",
+            "meta": "1QM · final war of light vs darkness"
+          },
+          {
+            "name": "War Scroll Recension",
+            "meta": "4QMa · shorter parallel"
+          },
+          {
+            "name": "Sefer HaMilhamah",
+            "meta": "War Rule · 4Q285 etc."
+          },
+          {
+            "name": "Florilegium (Eschatological Midrash)",
+            "meta": "4QFlor · messianic exegesis"
+          },
+          {
+            "name": "Messianic Apocalypse",
+            "meta": "4Q521"
+          }
+        ]
+      },
+      {
+        "label": "— Hymns, Liturgy, Commentary —",
+        "works": [
+          {
+            "name": "Thanksgiving Hymns (Hodayot)",
+            "meta": "1QH · first-person prayers"
+          },
+          {
+            "name": "Songs of the Sabbath Sacrifice",
+            "meta": "Shirot Olat HaShabbat · 4Q400–407"
+          },
+          {
+            "name": "Melchizedek Scroll",
+            "meta": "11Q13 · Jubilee/atonement midrash"
+          },
+          {
+            "name": "Beatitudes (4QBeat)",
+            "meta": "wisdom-beatitudinal text"
+          },
+          {
+            "name": "Commentary on Genesis A",
+            "meta": "4Q252 · pesher"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vernacular",
+    "tradClass": "vernacular",
+    "tag": "VIII · VERNACULAR REFERENCE BIBLES",
+    "titleMain": "Modern Target-Language Bibles",
+    "titleEm": "reception-language working editions",
+    "docsN": "26 docs",
+    "wordsN": "582K",
+    "colls": [
+      {
+        "name": "Bíblia Evangèlica Catalana (BEC) — partial",
+        "desc": "Modern Catalan Protestant translation in USX 3.0. Reception-language reference for producing Catalan output (Publius articles, Substack drafts, study handouts) and for cross-checks against the source-language tiers. Currently loaded: Pentateuch (GEN EXO LEV NUM DEU), Joshua, Judges, Ruth, 1–2 Samuel, 1–2 Kings, 1–2 Chronicles, Ezra, Nehemiah, Esther, Job, Psalms, Isaiah, Jeremiah, and all four Gospels + Acts.",
+        "docs": "26 docs"
+      }
+    ],
+    "authors": [
+      {
+        "name": "Gènesi",
+        "dates": "GEN · 50 ch.",
+        "num": "36K"
+      },
+      {
+        "name": "Èxode",
+        "dates": "EXO · 40 ch.",
+        "num": "30K"
+      },
+      {
+        "name": "Levític",
+        "dates": "LEV · 27 ch.",
+        "num": "21K"
+      },
+      {
+        "name": "Nombres",
+        "dates": "NUM · 36 ch.",
+        "num": "29K"
+      },
+      {
+        "name": "Deuteronomi",
+        "dates": "DEU · 34 ch.",
+        "num": "26K"
+      },
+      {
+        "name": "Josuè",
+        "dates": "JOS · 24 ch.",
+        "num": "17K"
+      },
+      {
+        "name": "Jutges",
+        "dates": "JDG · 21 ch.",
+        "num": "18K"
+      },
+      {
+        "name": "Rut",
+        "dates": "RUT · 4 ch.",
+        "num": "2K"
+      },
+      {
+        "name": "1 Samuel",
+        "dates": "1SA · 31 ch.",
+        "num": "23K"
+      },
+      {
+        "name": "2 Samuel",
+        "dates": "2SA · 24 ch.",
+        "num": "19K"
+      },
+      {
+        "name": "1 Reis",
+        "dates": "1KI · 22 ch.",
+        "num": "23K"
+      },
+      {
+        "name": "2 Reis",
+        "dates": "2KI · 25 ch.",
+        "num": "22K"
+      },
+      {
+        "name": "1 Cròniques",
+        "dates": "1CH · 29 ch.",
+        "num": "19K"
+      },
+      {
+        "name": "2 Cròniques",
+        "dates": "2CH · 36 ch.",
+        "num": "25K"
+      },
+      {
+        "name": "Esdres",
+        "dates": "EZR · 10 ch.",
+        "num": "7K"
+      },
+      {
+        "name": "Nehemies",
+        "dates": "NEH · 13 ch.",
+        "num": "10K"
+      },
+      {
+        "name": "Ester",
+        "dates": "EST · 10 ch.",
+        "num": "6K"
+      },
+      {
+        "name": "Job",
+        "dates": "JOB · 42 ch.",
+        "num": "17K"
+      },
+      {
+        "name": "Salms",
+        "dates": "PSA · 150 ch.",
+        "num": "37K"
+      },
+      {
+        "name": "Isaïes",
+        "dates": "ISA · 66 ch.",
+        "num": "34K"
+      },
+      {
+        "name": "Jeremies",
+        "dates": "JER · 52 ch.",
+        "num": "39K"
+      },
+      {
+        "name": "Mateu",
+        "dates": "MAT · 28 ch.",
+        "num": "22K"
+      },
+      {
+        "name": "Marc",
+        "dates": "MRK · 16 ch.",
+        "num": "14K"
+      },
+      {
+        "name": "Lluc",
+        "dates": "LUK · 24 ch.",
+        "num": "24K"
+      },
+      {
+        "name": "Joan",
+        "dates": "JHN · 21 ch.",
+        "num": "18K"
+      },
+      {
+        "name": "Fets dels Apòstols",
+        "dates": "ACT · 28 ch.",
+        "num": "23K"
+      }
+    ],
+    "workGroups": []
+  }
+]

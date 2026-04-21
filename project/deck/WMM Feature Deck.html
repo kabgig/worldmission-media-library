@@ -1,0 +1,1333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WorldMission.Media · Feature Showcase</title>
+<link rel="stylesheet" href="deck.css">
+<script src="deck-stage.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  // Populate mosaic for Romans coverage map — 8 rows × 32 cols = 256 cells
+  const grid = document.getElementById('mosaicA');
+  if (!grid) return;
+  // Deterministic pseudo-random based on index — rendering the "14 of 32 covered" story
+  // Pattern: mostly empty, with clusters of coverage where chapters have been worked
+  const pattern = [];
+  // 32 pericopes (cols) — mark coverage per pericope per language tier (row = lang or similar)
+  // But we have 8 rows: treat as 8 "translators/languages", each with per-pericope state
+  // For visual richness: each row has its own coverage pattern
+  const rowPatterns = [
+    // English — fully covered, mostly D with some B
+    'dddddbdddddddbdbdddddddbddddbddd',
+    // Spanish — strong D/B coverage
+    'ddbdbdbdbdbdbdbdbd.bd.bd.b..b...',
+    // Portuguese
+    '.bdb.bdb.bdb.bdb.bdb.bdb....b...',
+    // Catalan — partial (14 of 32)
+    '.c.cbc.c.bc.bc.c.c..bc..........',
+    // French — Biblica + some B
+    'cccccbcccccccbcccccccbcccbccc...',
+    // German — strong
+    'ddbdbdddbdddbdbdddddbddddbdddd..',
+    // Swahili — early stages
+    'cc..c..cc..c....................',
+    // Mandarin — pilot pericopes only
+    '...b.........b..................',
+  ];
+  for (const row of rowPatterns) {
+    for (let i = 0; i < 32; i++) {
+      const ch = row[i] || '.';
+      const cls = ch === '.' ? '' : ch;
+      pattern.push(cls);
+    }
+  }
+  grid.innerHTML = pattern.map(c => `<span class="${c}"></span>`).join('');
+});
+</script>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<!-- ══════════════════════════════════════════════════════════════
+     01 · Title
+     ══════════════════════════════════════════════════════════════ -->
+<section class="tan" data-label="Title">
+  <div class="slide-frame" style="padding: 140px 160px;">
+    <div class="slide-eyebrow"><span class="dot"></span>WorldMission.Media &middot; Library v3</div>
+
+    <h1 class="slide-title" style="font-size: 148px; margin-top: 40px; line-height: 0.95; max-width: 1200px;">
+      A translation<br>
+      <em>workbench</em> for<br>
+      the whole canon.
+    </h1>
+
+    <div class="slide-sub" style="font-size: 28px; margin-top: 80px; max-width: 1000px;">
+      Pericope-level coverage. Four modes of reading. Agency-credentialed review.<br>
+      AI commissions delivered in minutes, not months.
+    </div>
+
+    <div style="position:absolute; right:160px; bottom:180px; text-align:right;">
+      <div style="font-family:'EB Garamond', serif; font-size: 200px; line-height: 0.8; color: var(--coral); font-weight: 500;">W<span style="color: var(--teal-900);">M</span></div>
+      <div style="font-family:'Inter'; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal-700); font-weight: 700; margin-top: 20px;">FEATURE SHOWCASE · 2026</div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">01 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     02 · Vision
+     ══════════════════════════════════════════════════════════════ -->
+<section data-label="Vision">
+  <div class="top-rule"></div>
+  <div class="slide-frame">
+    <div class="slide-eyebrow"><span class="dot"></span>Vision</div>
+
+    <h2 class="slide-title" style="font-size: 104px; max-width: 1500px;">
+      Every passage,<br>
+      every language,<br>
+      <em>open to study.</em>
+    </h2>
+
+    <div class="slide-sub" style="margin-top: 48px; max-width: 1400px;">
+      We are building the infrastructure for deep, honest translation &mdash;
+      not a single version, but the apparatus that makes every version
+      traceable to its source and useful to the people who need it.
+    </div>
+
+    <div style="position: absolute; bottom: 120px; left: 128px; right: 128px;
+                display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 64px;">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 54px; color: var(--teal-900); line-height: 1;">Read</div>
+        <div style="margin-top: 14px; font-family:'EB Garamond', serif; font-size: 20px; line-height: 1.4; color: var(--teal-700);">Four modes &mdash; from Greek-pinned interlinear to published prose. You pick the distance.</div>
+      </div>
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 54px; color: var(--teal-900); line-height: 1;">Reckon</div>
+        <div style="margin-top: 14px; font-family:'EB Garamond', serif; font-size: 20px; line-height: 1.4; color: var(--teal-700);">Reception history, intertexts and commentary alongside the verse &mdash; not buried in footnotes nobody reads.</div>
+      </div>
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 54px; color: var(--teal-900); line-height: 1;">Request</div>
+        <div style="margin-top: 14px; font-family:'EB Garamond', serif; font-size: 20px; line-height: 1.4; color: var(--teal-700);">Commission any pericope in any language &mdash; AI renders in minutes, linguists review on demand.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">02 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     03 · Section divider — Architecture
+     ══════════════════════════════════════════════════════════════ -->
+<section class="dark" data-label="Section · Architecture">
+  <div class="top-rule"></div>
+  <div class="slide-frame" style="justify-content: center;">
+    <div class="slide-eyebrow">§ Part one</div>
+    <h2 class="slide-title" style="font-size: 200px; margin-top: 32px;">
+      Architecture
+    </h2>
+    <div class="slide-sub" style="margin-top: 40px; max-width: 1200px;">
+      A coverage map for the whole canon. One pericope &mdash; one unit of work.
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">03 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     04 · Coverage at a glance — stats
+     ══════════════════════════════════════════════════════════════ -->
+<section data-label="Coverage at a glance">
+  <div class="top-rule"></div>
+  <div class="slide-frame">
+    <div class="slide-eyebrow"><span class="dot"></span>Coverage at a glance</div>
+
+    <h2 class="slide-title" style="font-size: 88px; max-width: 1500px;">
+      One <em>map</em> for the<br>whole biblical library.
+    </h2>
+
+    <div class="stat-row" style="margin-top: 120px;">
+      <div class="stat">
+        <div class="num">95</div>
+        <div class="lbl">Books tracked</div>
+        <div class="sub">Canon · Deuterocanon · Pretero</div>
+      </div>
+      <div class="stat">
+        <div class="num">1,<em>829</em></div>
+        <div class="lbl">Pericopes mapped</div>
+        <div class="sub">the unit of translation work</div>
+      </div>
+      <div class="stat">
+        <div class="num">45</div>
+        <div class="lbl">Languages <span class="ph">seed set</span></div>
+        <div class="sub">12 gateway · 33 long&#8209;tail</div>
+      </div>
+      <div class="stat">
+        <div class="num">4</div>
+        <div class="lbl">Modes of reading</div>
+        <div class="sub">from Greek-pinned to prose</div>
+      </div>
+    </div>
+
+    <div style="position: absolute; bottom: 120px; left: 128px; font-family:'EB Garamond', serif; font-style: italic; font-size: 22px; color: var(--meta); max-width: 900px;">
+      &nbsp;Stats marked <span class="ph">seed set</span> reflect the current development corpus;
+      the architecture holds for the full ~7,000&#8209;language target.
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">04 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     05 · Coverage map — visual
+     ══════════════════════════════════════════════════════════════ -->
+<section class="tan" data-label="Coverage map">
+  <div class="slide-frame" style="padding: 64px 80px;">
+    <div class="slide-eyebrow"><span class="dot"></span>The coverage map</div>
+    <h2 class="slide-title" style="font-size: 64px; margin-top: 14px;">
+      Zoom out: <em>what exists, what doesn't.</em>
+    </h2>
+
+    <div class="mosaic-card" style="margin-top: 28px; padding: 24px 28px;">
+      <!-- Legend -->
+      <div style="display:flex; gap: 22px; align-items:center; margin-bottom: 16px;">
+        <div style="font-family:'Inter'; font-weight:700; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal-900);">Legend</div>
+        <div style="display:flex; align-items:center; gap:8px;"><span style="width:14px; height:14px; background: var(--hairline); border-radius: 3px;"></span><span style="font-family:'Inter'; font-size: 13px; color: var(--meta);">No coverage</span></div>
+        <div style="display:flex; align-items:center; gap:8px;"><span style="width:14px; height:14px; background: var(--cyan-soft); border-radius: 3px;"></span><span style="font-family:'Inter'; font-size: 13px; color: var(--teal-900);">Reader's (C)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;"><span style="width:14px; height:14px; background: var(--teal-400); border-radius: 3px;"></span><span style="font-family:'Inter'; font-size: 13px; color: var(--teal-900);">Analytical (B)</span></div>
+        <div style="display:flex; align-items:center; gap:8px;"><span style="width:14px; height:14px; background: var(--teal-900); border-radius: 3px;"></span><span style="font-family:'Inter'; font-size: 13px; color: var(--teal-900);">Annotated (D)</span></div>
+        <div style="flex:1"></div>
+        <div style="font-family:'JetBrains Mono'; font-size: 12px; color: var(--meta);">Romans · Català</div>
+      </div>
+
+      <!-- Single book mosaic: Romans, 8 rows × 32 cols -->
+      <div class="mosaic-grid" id="mosaicA" style="grid-template-columns: repeat(32, 1fr); gap: 3px;"></div>
+
+      <!-- Row labels below -->
+      <div style="margin-top: 14px; display:flex; align-items:baseline; gap:12px; font-family:'EB Garamond', serif; color: var(--teal-700); font-size: 17px; font-style: italic;">
+        <span style="font-family:'Inter'; font-weight:700; font-style: normal; color: var(--teal-900); font-size: 12px; letter-spacing:0.12em; text-transform: uppercase;">Romans</span>
+        <span>· 32 pericopes · 14 of 32 in Català · 9 reviewed by a credentialed linguist.</span>
+      </div>
+    </div>
+
+    <!-- Annotation rail below the card -->
+    <div style="display:flex; align-items:flex-start; gap:40px; margin-top: 28px;">
+      <div style="font-family:'EB Garamond', serif; font-size: 22px; color: var(--teal-900); max-width: 900px; line-height: 1.4;">
+        <strong style="font-weight: 600;">Each cell is a pericope.</strong> Click one to open its drawer &mdash;
+        read it, see who signed off, commission whatever's missing.
+        Empty cells still have a courtesy Biblica preview where available.
+      </div>
+      <div style="flex:1"></div>
+      <span class="pencil" style="margin-top: 2px;">← every tile is clickable</span>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">05 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     06 · Pericope, not chapter
+     ══════════════════════════════════════════════════════════════ -->
+<section data-label="Pericope · concept">
+  <div class="top-rule"></div>
+  <div class="slide-frame">
+    <div class="slide-eyebrow"><span class="dot"></span>The atomic unit</div>
+
+    <h2 class="slide-title" style="font-size: 104px;">
+      The pericope,<br>not the chapter.
+    </h2>
+
+    <div class="two-col">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-700);">
+          A <strong style="font-weight: 600; color: var(--teal-900);">pericope</strong> is a translator's natural unit of work:
+          a self-contained passage with a beginning, a middle, and an end.
+          Chapter divisions are medieval; verse numbers are 16th century.
+          Pericopes have been there the whole time.
+        </div>
+
+        <div style="margin-top: 40px; font-family:'EB Garamond', serif; font-size: 22px; line-height: 1.5; color: var(--teal-700);">
+          Every coverage tile, every commission, every review seal, every
+          Linguist signature &mdash; is pinned to a specific pericope.
+          This is what lets a language have <em>partial</em> coverage
+          honestly, without overclaiming.
+        </div>
+
+        <div style="margin-top: 32px;">
+          <span class="pencil-arrow" style="display:inline-block; transform: rotate(-20deg); margin-right: 8px;">↓</span>
+          <span class="pencil" style="font-size: 28px;">one unit &mdash; one translation, one review, one invoice.</span>
+        </div>
+      </div>
+
+      <div>
+        <!-- pericope diagram -->
+        <div style="background: var(--paper-2); border: 1px solid var(--hairline); border-radius: 10px; padding: 36px 40px; font-family:'EB Garamond', serif;">
+          <div style="font-family:'Inter'; font-size: 12px; font-weight: 700; letter-spacing:0.14em; text-transform: uppercase; color: var(--coral);">Example</div>
+          <div style="font-size: 38px; color: var(--teal-900); margin-top: 4px; font-weight: 500;">Romans 8:28&ndash;30</div>
+          <div style="font-family:'Inter'; font-size: 13px; color: var(--meta); margin-top: 6px; letter-spacing:0.04em;">ROMANS CH 8 · PERICOPE 12 of 32</div>
+
+          <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--hairline);">
+            <div style="font-size: 20px; color: var(--teal-900); line-height: 1.45; font-style: italic;">
+              "For those God foreknew he also predestined to be conformed
+              to the image of his Son…"
+            </div>
+          </div>
+
+          <div style="margin-top: 28px; display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div style="padding: 14px 16px; border: 1px solid var(--hairline); border-radius: 8px; background: #fff;">
+              <div style="font-family:'Inter'; font-size: 10px; font-weight:700; color: var(--meta); letter-spacing:0.12em; text-transform:uppercase;">Coverage</div>
+              <div style="margin-top: 4px; font-family:'Inter'; font-size: 16px; color: var(--teal-900); font-weight: 500;">English · Catalan · Spanish</div>
+            </div>
+            <div style="padding: 14px 16px; border: 1px solid var(--hairline); border-radius: 8px; background: #fff;">
+              <div style="font-family:'Inter'; font-size: 10px; font-weight:700; color: var(--meta); letter-spacing:0.12em; text-transform:uppercase;">Seals</div>
+              <div style="margin-top: 4px; display:flex; gap: 6px;">
+                <span style="font-family:'JetBrains Mono'; font-size: 10px; font-weight:700; background: var(--cyan-soft); color: var(--teal-900); padding: 3px 5px; border-radius: 3px;">UBS</span>
+                <span style="font-family:'JetBrains Mono'; font-size: 10px; font-weight:700; background: var(--tan); color: var(--teal-900); padding: 3px 5px; border-radius: 3px;">WYC</span>
+                <span style="font-family:'JetBrains Mono'; font-size: 10px; font-weight:700; background: #e8d4c2; color: var(--teal-900); padding: 3px 5px; border-radius: 3px;">BEC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">06 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     07 · Section divider — Translation Modes
+     ══════════════════════════════════════════════════════════════ -->
+<section class="dark" data-label="Section · Modes">
+  <div class="top-rule"></div>
+  <div class="slide-frame" style="justify-content: center;">
+    <div class="slide-eyebrow">§ Part two</div>
+    <h2 class="slide-title" style="font-size: 200px; margin-top: 32px;">
+      Four <em>modes</em>.
+    </h2>
+    <div class="slide-sub" style="margin-top: 40px; max-width: 1200px;">
+      One source. Four distances from it. You pick the one that fits the task.
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">07 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     08 · Modes overview — 2×2 grid
+     ══════════════════════════════════════════════════════════════ -->
+<section data-label="Modes · overview">
+  <div class="top-rule"></div>
+  <div class="slide-frame">
+    <div class="slide-eyebrow"><span class="dot"></span>The four modes</div>
+    <h2 class="slide-title" style="font-size: 88px;">
+      From <em>Greek-pinned</em> to <em>published prose.</em>
+    </h2>
+
+    <div class="modes-grid">
+      <div class="mode-card">
+        <div class="mc-letter">A</div>
+        <div class="mc-kind">Mode A · Source</div>
+        <div class="mc-title">Greek-pinned</div>
+        <div class="mc-body">Every target word pinned to its Greek or Hebrew counterpart. Morphology and lexical gloss on hover. The apparatus view &mdash; for translators and exegetes.</div>
+        <div class="mc-meta">Scholarly · Authored by linguists</div>
+      </div>
+      <div class="mode-card">
+        <div class="mc-letter">B</div>
+        <div class="mc-kind">Mode B · Analytical</div>
+        <div class="mc-title">Analytical translation</div>
+        <div class="mc-body">A grammatically faithful target-language rendering, with source-structure visibility and a parallel lexical apparatus. For close study without the interlinear clutter.</div>
+        <div class="mc-meta">Study · AI-drafted, linguist-reviewable</div>
+      </div>
+      <div class="mode-card">
+        <div class="mc-letter">C</div>
+        <div class="mc-kind">Mode C · Reader</div>
+        <div class="mc-title">Reader's prose</div>
+        <div class="mc-body">Naturalized target-language prose with explicit agency and modern register. For public reading and devotional use &mdash; what most Bibles call "the translation."</div>
+        <div class="mc-meta">Published · Biblica or AI-drafted</div>
+      </div>
+      <div class="mode-card">
+        <div class="mc-letter">D</div>
+        <div class="mc-kind">Mode D · Annotated</div>
+        <div class="mc-title">Annotated reader's</div>
+        <div class="mc-body">Reader's prose with layered footnotes &mdash; translator's choices, textual variants, cultural background. The "study Bible" rendering, on demand.</div>
+        <div class="mc-meta">Study + readable · AI-drafted</div>
+      </div>
+    </div>
+
+    <div style="position: absolute; bottom: 120px; left: 128px; font-family:'EB Garamond', serif; font-style: italic; font-size: 22px; color: var(--meta); max-width: 1400px;">
+      Modes are not quality tiers &mdash; they're different views of the same
+      translation work. A&nbsp;single pericope in a single language may have
+      all four.
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">08 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     09 · Mode A — Greek-pinned
+     ══════════════════════════════════════════════════════════════ -->
+<section class="tan" data-label="Mode A · Greek-pinned">
+  <div class="slide-frame" style="padding: 72px 96px;">
+    <div class="slide-eyebrow"><span class="dot"></span>Mode A · Greek-pinned</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      The apparatus <em>view.</em>
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1.4fr 1fr; gap: 56px; margin-top: 48px; flex: 1; align-items: start;">
+      <!-- Left: interlinear sample -->
+      <div class="pericope-card">
+        <div class="pc-label">MODE A · GREEK-PINNED</div>
+        <div class="pc-ref">Romans 8:28</div>
+        <div class="pc-meta">ROMANS CH 8 · PERICOPE 12 · NESTLE&ndash;ALAND 28</div>
+
+        <div style="margin-top: 28px; display:grid; grid-template-columns: repeat(4, 1fr); gap: 28px; text-align: center;">
+          <div>
+            <div style="font-family:'EB Garamond', serif; font-size: 32px; color: var(--teal-900); font-weight: 500;">οἴδαμεν</div>
+            <div style="font-family:'Inter'; font-size: 11px; color: var(--meta); letter-spacing:0.06em; margin-top: 4px;">V·PERF·1P</div>
+            <div style="font-family:'EB Garamond', serif; font-size: 19px; color: var(--teal-700); margin-top: 10px;">we know</div>
+          </div>
+          <div>
+            <div style="font-family:'EB Garamond', serif; font-size: 32px; color: var(--teal-900); font-weight: 500;">δὲ</div>
+            <div style="font-family:'Inter'; font-size: 11px; color: var(--meta); letter-spacing:0.06em; margin-top: 4px;">CONJ</div>
+            <div style="font-family:'EB Garamond', serif; font-size: 19px; color: var(--teal-700); margin-top: 10px;">and / now</div>
+          </div>
+          <div>
+            <div style="font-family:'EB Garamond', serif; font-size: 32px; color: var(--teal-900); font-weight: 500;">ὅτι</div>
+            <div style="font-family:'Inter'; font-size: 11px; color: var(--meta); letter-spacing:0.06em; margin-top: 4px;">CONJ</div>
+            <div style="font-family:'EB Garamond', serif; font-size: 19px; color: var(--teal-700); margin-top: 10px;">that</div>
+          </div>
+          <div>
+            <div style="font-family:'EB Garamond', serif; font-size: 32px; color: var(--teal-900); font-weight: 500;">τοῖς ἀγαπῶσιν</div>
+            <div style="font-family:'Inter'; font-size: 11px; color: var(--meta); letter-spacing:0.06em; margin-top: 4px;">PTC·PRES·DAT·M·PL</div>
+            <div style="font-family:'EB Garamond', serif; font-size: 19px; color: var(--teal-700); margin-top: 10px;">for those loving</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--hairline); font-family:'EB Garamond', serif; font-size: 18px; line-height: 1.5; color: var(--teal-700); font-style: italic;">
+          Hover any word for full lexical gloss · strongs · NT occurrence count · bibliographic links.
+        </div>
+      </div>
+
+      <!-- Right: caption -->
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 28px; line-height: 1.45; color: var(--teal-900);">
+          When the question is <em>"what does the Greek actually do here"</em> &mdash;
+          not which English word a translator preferred in 1611 &mdash; Mode A is where you go.
+        </div>
+
+        <div style="margin-top: 40px;">
+          <div style="font-family:'Inter'; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta);">Typical users</div>
+          <div style="margin-top: 12px; font-family:'EB Garamond', serif; font-size: 22px; line-height: 1.4; color: var(--teal-700);">
+            · translators drafting a new rendering<br>
+            · seminary students working a passage<br>
+            · pastors stress-testing a sermon point<br>
+            · scholars citing a variant reading
+          </div>
+        </div>
+
+        <div style="margin-top: 40px;">
+          <span class="pencil" style="font-size: 30px;">the source, not hidden.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">09 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     10 · Mode B — Analytical
+     ══════════════════════════════════════════════════════════════ -->
+<section data-label="Mode B · Analytical">
+  <div class="top-rule"></div>
+  <div class="slide-frame">
+    <div class="slide-eyebrow"><span class="dot"></span>Mode B · Analytical translation</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      Fidelity without the <em>interlinear clutter.</em>
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 56px; flex: 1; align-items: start;">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-700);">
+          Mode B reads like a sentence &mdash; but every grammatical choice
+          is visible on demand. Participle clauses, discourse particles,
+          implicit subjects: all tagged, all clickable.
+        </div>
+
+        <div style="margin-top: 36px; font-family:'EB Garamond', serif; font-size: 22px; line-height: 1.5; color: var(--teal-700);">
+          Drafted by the <strong style="font-weight:600; color:var(--teal-900);">Analytical Engine</strong>
+          (Opus, multi-pass) and optionally passed to a credentialed Linguist for review.
+        </div>
+
+        <div style="margin-top: 40px;">
+          <div style="font-family:'Inter'; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta);">Delivered in</div>
+          <div style="margin-top: 6px; font-family:'EB Garamond', serif; font-size: 56px; color: var(--teal-900); font-weight: 500;">~30 minutes</div>
+          <div style="margin-top: 4px; font-family:'EB Garamond', serif; font-style: italic; font-size: 20px; color: var(--meta);">per pericope · ~60 credits</div>
+        </div>
+      </div>
+
+      <div class="pericope-card">
+        <div class="pc-label">MODE B · ANALYTICAL · CATALAN</div>
+        <div class="pc-ref">Romans 8:28</div>
+        <div class="pc-meta">ROMANS CH 8 · PERICOPE 12</div>
+        <div class="pc-verse" style="margin-top: 22px;">
+          <span class="vn">28</span>I<u style="text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 4px;" title="οἴδαμεν · 1P perfect-present">sabem</u>
+          [que&nbsp;<em style="color:var(--meta); font-style:italic;">&middot;que&middot;</em>]
+          totes les coses
+          <u style="text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 4px;" title="συνεργεῖ · 3S pres-act">obren conjuntament</u>
+          per al bé dels qui
+          <u style="text-decoration: underline; text-decoration-color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 4px;" title="τοῖς ἀγαπῶσιν · dat plur ptc pres">estimen</u>
+          Déu&hellip;
+        </div>
+        <div style="margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--hairline); font-family:'Inter'; font-size: 12px; color: var(--meta); letter-spacing: 0.04em;">
+          <span style="display:inline-block; width: 10px; height:2px; background: var(--cyan); margin-right: 8px; vertical-align: middle;"></span>
+          CYAN UNDERLINE = HOVER FOR SOURCE-GRAMMAR DETAIL
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">10 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     11 · Mode C — Reader's
+     ══════════════════════════════════════════════════════════════ -->
+<section class="tan" data-label="Mode C · Reader's">
+  <div class="slide-frame" style="padding: 72px 96px;">
+    <div class="slide-eyebrow"><span class="dot"></span>Mode C · Reader's prose</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      The prose where <em>it reads.</em>
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; flex: 1; align-items: start;">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-700);">
+          Mode C is naturalized target-language prose with explicit agency
+          and modern register. What most people mean when they say "the Bible
+          in my language."
+        </div>
+
+        <div style="margin-top: 36px; font-family:'EB Garamond', serif; font-size: 22px; line-height: 1.5; color: var(--teal-700);">
+          Sourced from <strong style="font-weight:600; color:var(--teal-900);">Biblica</strong> where an existing gateway
+          translation covers the language; drafted by the
+          <strong style="font-weight:600; color:var(--teal-900);">TANhub Reader Engine</strong> otherwise.
+        </div>
+
+        <div class="bib-band" style="margin-top: 32px;">
+          <span class="bd-dot"></span>
+          <span>Courtesy of <strong>Biblica</strong> &middot; read-only preview
+          when commissioned work isn't yet on file.</span>
+        </div>
+      </div>
+
+      <div class="pericope-card">
+        <div class="pc-label">MODE C · READER'S · CATALAN</div>
+        <div class="pc-ref">Romans 8:28&ndash;30</div>
+        <div class="pc-meta">ROMANS CH 8 · PERICOPE 12 · BIBLICA</div>
+        <div class="pc-verse" style="margin-top: 22px;">
+          <span class="vn">28</span>I sabem que totes les coses obren
+          per al bé dels qui estimen Déu, dels qui són cridats
+          segons el seu designi.
+        </div>
+        <div class="pc-verse">
+          <span class="vn">29</span>Perquè aquells que ell coneixia
+          des d'abans, també els ha destinat a ser imatge del seu Fill,
+          perquè sigui el primogènit de molts germans.
+        </div>
+        <div class="pc-verse">
+          <span class="vn">30</span>I als qui ha destinat, també els ha
+          cridat; als qui ha cridat, també els ha justificat…
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">11 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     12 · Mode D — Annotated
+     ══════════════════════════════════════════════════════════════ -->
+<section data-label="Mode D · Annotated">
+  <div class="top-rule"></div>
+  <div class="slide-frame">
+    <div class="slide-eyebrow"><span class="dot"></span>Mode D · Annotated reader's</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      Reader's prose, with the <em>footnotes that matter.</em>
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1.3fr 1fr; gap: 56px; margin-top: 48px; flex: 1; align-items: start;">
+      <div class="pericope-card">
+        <div class="pc-label">MODE D · ANNOTATED · CATALAN</div>
+        <div class="pc-ref">Romans 8:28&ndash;29</div>
+        <div class="pc-meta">ROMANS CH 8 · PERICOPE 12</div>
+
+        <div class="pc-verse" style="margin-top: 22px;">
+          <span class="vn">28</span>I sabem que totes les coses obren
+          per al bé<sup style="color: var(--coral); font-weight: 600; font-size: 14px; margin: 0 2px;">a</sup>
+          dels qui estimen Déu, dels qui són cridats
+          segons el seu designi<sup style="color: var(--coral); font-weight: 600; font-size: 14px; margin: 0 2px;">b</sup>.
+        </div>
+        <div class="pc-verse">
+          <span class="vn">29</span>Perquè aquells que ell coneixia des d'abans,
+          també els ha destinat<sup style="color: var(--coral); font-weight: 600; font-size: 14px; margin: 0 2px;">c</sup>
+          a ser imatge del seu Fill…
+        </div>
+
+        <div style="margin-top: 28px; display:flex; flex-direction: column; gap: 12px;">
+          <div class="fn-card">
+            <span class="fn-label">a · textual</span>
+            Some manuscripts read "God works <em>in all things for the good</em>";
+            the verb could be intransitive ("all things work together") or read
+            with "God" as explicit subject. Modern critical editions split.
+          </div>
+          <div class="fn-card">
+            <span class="fn-label">b · semantic</span>
+            <em>πρόθεσιν</em> &mdash; "purpose" in most English Bibles, here "designi"
+            to match Catalan idiom. Implies deliberate plan, not mere intention.
+          </div>
+          <div class="fn-card">
+            <span class="fn-label">c · theological</span>
+            <em>προώρισεν</em> carries the weight of the Reformation debate over
+            predestination. Mode D flags the term; it does not adjudicate.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-900);">
+          A classic "study Bible" rendering &mdash; but generated on demand
+          per pericope, tagged with source category (textual / semantic /
+          cultural / theological), and honest about where choices were made.
+        </div>
+
+        <div style="margin-top: 40px;">
+          <div style="font-family:'Inter'; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta);">Drafted by</div>
+          <div style="margin-top: 6px; font-family:'EB Garamond', serif; font-size: 28px; color: var(--teal-900); font-weight: 500;">Annotated Engine<br><span style="font-size:20px; color:var(--meta); font-style:italic;">Opus · two-pass</span></div>
+        </div>
+
+        <div style="margin-top: 32px;">
+          <div style="font-family:'Inter'; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta);">Delivered in</div>
+          <div style="margin-top: 6px; font-family:'EB Garamond', serif; font-size: 48px; color: var(--teal-900); font-weight: 500;">~10 minutes</div>
+          <div style="margin-top: 4px; font-family:'EB Garamond', serif; font-style: italic; font-size: 18px; color: var(--meta);">per pericope · ~18 credits</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">12 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     13 · Section divider — Reading surface
+     ══════════════════════════════════════════════════════════════ -->
+<section class="dark" data-label="Section · Reading surface">
+  <div class="top-rule"></div>
+  <div class="slide-frame" style="justify-content: center;">
+    <div class="slide-eyebrow">§ Part three</div>
+    <h2 class="slide-title" style="font-size: 200px; margin-top: 32px;">
+      The read.
+    </h2>
+    <div class="slide-sub" style="margin-top: 40px; max-width: 1400px;">
+      Where you actually meet the text. Reception, commentary, partner previews &mdash; on the page, not buried.
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">13 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     14 · Pericope drawer
+     ══════════════════════════════════════════════════════════════ -->
+<section data-label="Pericope drawer">
+  <div class="top-rule"></div>
+  <div class="slide-frame">
+    <div class="slide-eyebrow"><span class="dot"></span>The pericope drawer</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      Everything for one passage, <em>on one surface.</em>
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; flex: 1; align-items: start;">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-700);">
+          Click any pericope on the coverage map and a side drawer slides
+          in with &mdash; in order &mdash; the four mode toggles, the text,
+          agency seals, reception history, commentary, media, and the
+          commission CTA for anything missing.
+        </div>
+
+        <div style="margin-top: 36px; display:flex; flex-direction: column; gap: 14px; font-family:'EB Garamond', serif; font-size: 20px; color: var(--teal-700);">
+          <div style="display:flex; gap: 14px;"><span style="color: var(--coral); font-weight: 600; font-family:'JetBrains Mono'; font-size: 13px; width: 32px;">01</span> Mode toggle · A / B / C / D</div>
+          <div style="display:flex; gap: 14px;"><span style="color: var(--coral); font-weight: 600; font-family:'JetBrains Mono'; font-size: 13px; width: 32px;">02</span> Language switcher · 45 languages</div>
+          <div style="display:flex; gap: 14px;"><span style="color: var(--coral); font-weight: 600; font-family:'JetBrains Mono'; font-size: 13px; width: 32px;">03</span> The verses themselves</div>
+          <div style="display:flex; gap: 14px;"><span style="color: var(--coral); font-weight: 600; font-family:'JetBrains Mono'; font-size: 13px; width: 32px;">04</span> Agency seals · who reviewed this</div>
+          <div style="display:flex; gap: 14px;"><span style="color: var(--coral); font-weight: 600; font-family:'JetBrains Mono'; font-size: 13px; width: 32px;">05</span> Reception & commentary</div>
+          <div style="display:flex; gap: 14px;"><span style="color: var(--coral); font-weight: 600; font-family:'JetBrains Mono'; font-size: 13px; width: 32px;">06</span> LUMO video (Gospels + Acts only)</div>
+          <div style="display:flex; gap: 14px;"><span style="color: var(--coral); font-weight: 600; font-family:'JetBrains Mono'; font-size: 13px; width: 32px;">07</span> Commission missing modes</div>
+        </div>
+      </div>
+
+      <!-- Mock drawer -->
+      <div style="background:#fff; border: 1px solid var(--hairline); border-radius: 14px; padding: 0; overflow: hidden; box-shadow: 0 30px 80px rgba(6,42,48,0.14);">
+        <!-- drawer head -->
+        <div style="padding: 24px 28px; border-bottom: 1px solid var(--hairline); display:flex; justify-content: space-between; align-items: flex-start;">
+          <div>
+            <div style="font-family:'Inter'; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--coral);">ROMANS · PERICOPE 12</div>
+            <div style="font-family:'EB Garamond', serif; font-size: 32px; color: var(--teal-900); margin-top: 2px; font-weight: 500;">Romans 8:28&ndash;30 <em style="color: var(--meta); font-size: 18px; font-style: italic;">· English</em></div>
+          </div>
+          <div style="width: 28px; height: 28px; border: 1px solid var(--hairline); border-radius: 6px; display:flex; align-items:center; justify-content:center; font-family:'Inter'; font-size: 14px; color: var(--meta);">×</div>
+        </div>
+
+        <!-- mode toggle row -->
+        <div style="padding: 16px 28px; display:flex; gap: 8px; border-bottom: 1px solid var(--hairline); background: var(--paper-2);">
+          <div style="padding: 7px 14px; border-radius: 999px; background: var(--teal-900); color: var(--paper); font-family:'Inter'; font-size: 12px; font-weight: 600; letter-spacing: 0.04em;">A · Greek</div>
+          <div style="padding: 7px 14px; border-radius: 999px; border:1px solid var(--hairline); color: var(--teal-900); font-family:'Inter'; font-size: 12px; font-weight: 600;">B · Analytical</div>
+          <div style="padding: 7px 14px; border-radius: 999px; border:1px solid var(--hairline); color: var(--teal-900); font-family:'Inter'; font-size: 12px; font-weight: 600;">C · Reader's</div>
+          <div style="padding: 7px 14px; border-radius: 999px; border:1px dashed var(--hairline); color: var(--meta); font-family:'Inter'; font-size: 12px; font-weight: 600;">D · Annotated ·commission</div>
+        </div>
+
+        <!-- body -->
+        <div style="padding: 24px 28px;">
+          <div style="font-family:'EB Garamond', serif; font-size: 17px; line-height: 1.55; color: var(--teal-900);">
+            <sup style="color: var(--coral); font-weight: 600; font-size: 12px;">28</sup>
+            And we know that in all things God works for the good of those
+            who love him, who have been called according to his purpose.
+            <sup style="color: var(--coral); font-weight: 600; font-size: 12px;">29</sup>
+            For those God foreknew he also predestined…
+          </div>
+
+          <!-- seals -->
+          <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--hairline); display:flex; align-items:center; gap: 14px;">
+            <div style="font-family:'Inter'; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta);">REVIEWED BY</div>
+            <span class="seal" style="padding: 6px 10px; font-size: 12px;"><span class="mono" style="font-size: 10px;">UBS</span> Martí Cardona</span>
+            <span class="seal" style="padding: 6px 10px; font-size: 12px;"><span class="mono" style="font-size: 10px;">BEC</span> Elena Ríos</span>
+          </div>
+
+          <!-- reception -->
+          <div style="margin-top: 20px; padding: 16px; background: var(--tan); border-radius: 8px;">
+            <div style="font-family:'Inter'; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal-700);">RECEPTION</div>
+            <div style="font-family:'EB Garamond', serif; font-size: 15px; color: var(--teal-900); margin-top: 6px; font-style: italic;">
+              Augustine reads v.28 as the charter of providence &mdash;
+              a cornerstone for City of God. Pelagius reads it as
+              cooperation with grace. The interpretive split begins here.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">14 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     15 · Reception & commentary
+     ══════════════════════════════════════════════════════════════ -->
+<section class="tan" data-label="Reception & commentary">
+  <div class="slide-frame" style="padding: 72px 96px;">
+    <div class="slide-eyebrow"><span class="dot"></span>Reception & commentary</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      What the text has <em>done</em> &mdash; not just what it says.
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 48px; flex: 1; align-items: start;">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-700); max-width: 680px;">
+          Every pericope carries its interpretive shadow. We surface it as
+          a first-class panel &mdash; threaded by century, agency, and theological tradition.
+        </div>
+
+        <div style="margin-top: 40px;">
+          <span class="pencil" style="font-size: 32px;">what the fathers said<br><span style="font-size: 24px;">&mdash; about the same three verses.</span></span>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap: 14px;">
+        <div style="background:#fff; border-left: 3px solid var(--coral); padding: 18px 22px; border-radius: 0 8px 8px 0;">
+          <div style="font-family:'Inter'; font-size: 11px; letter-spacing:0.12em; text-transform: uppercase; color: var(--meta); font-weight: 700;">C. 412 CE · Augustine, <em>De praedestinatione</em></div>
+          <div style="font-family:'EB Garamond', serif; font-size: 19px; line-height: 1.45; color: var(--teal-900); margin-top: 6px; font-style: italic;">
+            "All things work together for good, but for whom? Not for all &mdash; for those whom He Himself has called."
+          </div>
+        </div>
+        <div style="background:#fff; border-left: 3px solid var(--coral); padding: 18px 22px; border-radius: 0 8px 8px 0;">
+          <div style="font-family:'Inter'; font-size: 11px; letter-spacing:0.12em; text-transform: uppercase; color: var(--meta); font-weight: 700;">C. 405 CE · Pelagius, <em>Commentary on Romans</em></div>
+          <div style="font-family:'EB Garamond', serif; font-size: 19px; line-height: 1.45; color: var(--teal-900); margin-top: 6px; font-style: italic;">
+            "He has foreknown those whose will to love Him He saw. Grace does not coerce the free."
+          </div>
+        </div>
+        <div style="background:#fff; border-left: 3px solid var(--coral); padding: 18px 22px; border-radius: 0 8px 8px 0;">
+          <div style="font-family:'Inter'; font-size: 11px; letter-spacing:0.12em; text-transform: uppercase; color: var(--meta); font-weight: 700;">1540 CE · Calvin, <em>Institutes</em> III.xxi</div>
+          <div style="font-family:'EB Garamond', serif; font-size: 19px; line-height: 1.45; color: var(--teal-900); margin-top: 6px; font-style: italic;">
+            "Predestination we call the eternal decree &mdash; by which He has determined what He wills to become of every man."
+          </div>
+        </div>
+        <div style="background:#fff; border-left: 3px solid var(--coral); padding: 18px 22px; border-radius: 0 8px 8px 0;">
+          <div style="font-family:'Inter'; font-size: 11px; letter-spacing:0.12em; text-transform: uppercase; color: var(--meta); font-weight: 700;">1968 CE · Käsemann, <em>Perspectives on Paul</em></div>
+          <div style="font-family:'EB Garamond', serif; font-size: 19px; line-height: 1.45; color: var(--teal-900); margin-top: 6px; font-style: italic;">
+            "The apocalyptic horizon of Romans 8 is overlooked precisely because it has been domesticated by pastoral reception."
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">15 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     16 · Biblica partnership
+     ══════════════════════════════════════════════════════════════ -->
+<section data-label="Biblica partnership">
+  <div class="top-rule"></div>
+  <div class="slide-frame">
+    <div class="slide-eyebrow"><span class="dot"></span>Partnership · Biblica</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      A courtesy read &mdash; <em>until you commission.</em>
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 56px; flex: 1; align-items: start;">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-700);">
+          Where Biblica has an existing translation in a coverage language,
+          the empty pericope still has a <strong style="font-weight: 600; color: var(--teal-900);">read</strong> &mdash;
+          an attributed, read-only Biblica preview &mdash; so the passage is
+          never a blank page.
+        </div>
+
+        <div style="margin-top: 32px; font-family:'EB Garamond', serif; font-size: 22px; line-height: 1.5; color: var(--teal-700);">
+          Alongside it, a plain caveat: dynamic-equivalence reads beautifully
+          but does not support exegetical work. For that, commission deeper modes.
+        </div>
+
+        <div class="bib-band" style="margin-top: 36px;">
+          <span class="bd-dot"></span>
+          <span>~<strong>40 gateway languages</strong> covered by Biblica today.
+          Beyond that, commission from scratch.</span>
+        </div>
+      </div>
+
+      <!-- mock biblica drawer -->
+      <div style="background:#fff; border: 1px solid var(--hairline); border-radius: 14px; padding: 28px 32px; box-shadow: 0 24px 60px rgba(6,42,48,0.1);">
+        <div style="display:flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--hairline);">
+          <div>
+            <div style="font-family:'Inter'; font-size: 11px; letter-spacing:0.14em; text-transform: uppercase; color: var(--coral); font-weight: 700;">PERICOPE · NO ANALYTICAL WORK YET</div>
+            <div style="font-family:'EB Garamond', serif; font-size: 26px; color: var(--teal-900); margin-top: 2px; font-weight: 500;">Rom 8:28 &middot; <em style="color: var(--meta); font-size: 17px; font-style: italic;">Català · Biblica preview</em></div>
+          </div>
+          <div style="display: inline-flex; align-items:center; gap:8px; padding: 6px 10px; background: var(--cyan-soft); border-radius: 999px; font-family:'Inter'; font-size: 12px; color: var(--teal-900); font-weight: 600;">
+            <span style="width:8px; height:8px; background: var(--cyan); border-radius: 50%; display:inline-block;"></span>
+            Biblica
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; padding: 12px 16px; background: #eaf4f6; border-radius: 6px; font-family:'Inter'; font-size: 12px; color: var(--teal-900); display:flex; gap: 10px;">
+          <span style="width: 8px; height: 8px; background: var(--cyan); border-radius: 50%; margin-top: 5px;"></span>
+          <span>Cortesia de Biblica · visualització només de lectura</span>
+        </div>
+
+        <div style="margin-top: 18px; font-family:'EB Garamond', serif; font-size: 16px; line-height: 1.5; color: var(--teal-900);">
+          <span style="color: var(--coral); font-weight: 600; font-size: 12px;">28</span>
+          I sabem que totes les coses obren per al bé dels qui estimen Déu, dels qui són cridats segons el seu designi.
+        </div>
+
+        <div style="margin-top: 22px; padding: 16px; border: 1px solid var(--cyan-soft); border-radius: 8px; background: var(--paper-2);">
+          <div style="font-family:'Inter'; font-size: 10px; font-weight: 700; letter-spacing:0.14em; text-transform: uppercase; color: var(--teal-700);">ENCARREGA MÉS PROFUNDITAT</div>
+          <div style="margin-top: 10px; padding: 12px 14px; background: var(--teal-900); color: var(--paper); border-radius: 8px; display:flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-family:'Inter'; font-size: 14px; font-weight: 600;">Traducció analítica</div>
+              <div style="font-family:'Inter'; font-size: 11px; color: #b9cacd; margin-top: 2px;">Aparat analític AI · Entrega en minuts.</div>
+            </div>
+            <span style="font-family:'Inter'; font-size: 20px; color: var(--cyan);">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">16 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     17 · LUMO films
+     ══════════════════════════════════════════════════════════════ -->
+<section class="tan" data-label="LUMO films">
+  <div class="slide-frame" style="padding: 72px 96px;">
+    <div class="slide-eyebrow"><span class="dot"></span>Media · LUMO</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      The Gospels and Acts, <em>on film.</em>
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 56px; flex: 1; align-items: center;">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-700);">
+          For pericopes in the four Gospels and Acts, we render the LUMO
+          films alongside the text &mdash; dubbed into the reader's
+          language where that dub exists, with a deterministic timecode
+          so the same passage always lands in the same place.
+        </div>
+
+        <div style="margin-top: 32px; font-family:'EB Garamond', serif; font-size: 22px; line-height: 1.5; color: var(--teal-700);">
+          A right-floated card inside the read, in the same editorial
+          vocabulary as everything else. Click to open the film at the
+          pericope timecode.
+        </div>
+
+        <div style="margin-top: 40px; display:flex; align-items:center; gap: 14px;">
+          <span style="font-family:'JetBrains Mono'; font-size: 13px; background: var(--teal-900); color: var(--paper); padding: 6px 10px; border-radius: 4px; font-weight: 600;">FILMS · 5 BOOKS</span>
+          <span style="font-family:'JetBrains Mono'; font-size: 13px; background: var(--cyan-soft); color: var(--teal-900); padding: 6px 10px; border-radius: 4px; font-weight: 600;">1,800+ DUB LANGUAGES <span class="ph" style="background:#f5d682;">external</span></span>
+        </div>
+      </div>
+
+      <!-- video card -->
+      <div style="max-width: 440px; justify-self: end;">
+        <div style="background: var(--teal-950); border-radius: 10px; overflow: hidden; aspect-ratio: 16/9; position: relative;">
+          <!-- pretend still -->
+          <div style="position:absolute; inset: 0; background: linear-gradient(135deg, #1d4850 0%, #062A30 60%, #02191d 100%); opacity: 0.95;"></div>
+          <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center; box-shadow: 0 12px 32px rgba(0,0,0,0.5);">
+              <div style="border-left: 22px solid var(--teal-900); border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px;"></div>
+            </div>
+          </div>
+          <div style="position:absolute; bottom: 14px; left: 16px; font-family:'JetBrains Mono'; font-size: 13px; color: var(--paper); opacity: 0.85;">01:12:34</div>
+          <div style="position:absolute; bottom: 14px; right: 16px; font-family:'Inter'; font-size: 12px; color: var(--paper); opacity: 0.85; letter-spacing: 0.04em;">Català</div>
+        </div>
+        <div style="padding: 14px 4px; font-family:'Inter'; font-size: 12px; color: var(--meta); letter-spacing: 0.04em;">
+          · Luke 15 · <strong style="color: var(--teal-900); font-weight: 600;">Bible Media Group</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">17 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     18 · Section divider — Trust
+     ══════════════════════════════════════════════════════════════ -->
+<section class="dark" data-label="Section · Trust">
+  <div class="top-rule"></div>
+  <div class="slide-frame" style="justify-content: center;">
+    <div class="slide-eyebrow">§ Part four</div>
+    <h2 class="slide-title" style="font-size: 200px; margin-top: 32px;">
+      Trust.
+    </h2>
+    <div class="slide-sub" style="margin-top: 40px; max-width: 1300px;">
+      AI draft, human seal. Every review is named, dated, and traceable.
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">18 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     19 · Linguist review & seals
+     ══════════════════════════════════════════════════════════════ -->
+<section data-label="Linguist review · seals">
+  <div class="top-rule"></div>
+  <div class="slide-frame">
+    <div class="slide-eyebrow"><span class="dot"></span>Trust & provenance</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      The seal is a <em>person's</em> signature.
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1.1fr 1fr; gap: 64px; margin-top: 48px; flex: 1; align-items: start;">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-700);">
+          When you see a seal on a pericope it means a named, credentialed
+          linguist has reviewed the AI draft and signed their name to it.
+          No&nbsp;anonymous "verified by platform" badges &mdash;
+          a person, an agency, a date.
+        </div>
+
+        <div class="seal-row" style="margin-top: 36px;">
+          <span class="seal"><span class="mono">UBS</span> United Bible Societies</span>
+          <span class="seal"><span class="mono">WYC</span> Wycliffe Global Alliance</span>
+          <span class="seal"><span class="mono">BEC</span> Bíblia Evangèlica Catalana</span>
+          <span class="seal"><span class="mono">ABS</span> American Bible Society</span>
+          <span class="seal"><span class="mono">BIB</span> <img src="../assets/biblica-logo.png" style="width: 14px; height: 14px; object-fit: contain;"/> Biblica</span>
+        </div>
+
+        <div style="margin-top: 36px; font-family:'EB Garamond', serif; font-size: 22px; line-height: 1.5; color: var(--teal-700);">
+          A linguist's credential stays with their seal &mdash; if they revoke it,
+          the pericope loses the seal. If their agency withdraws,
+          the seal becomes historical.
+        </div>
+      </div>
+
+      <!-- review card mock -->
+      <div style="background: #fff; border: 1px solid var(--hairline); border-radius: 12px; padding: 28px 32px; box-shadow: 0 20px 50px rgba(6,42,48,0.1);">
+        <div style="font-family:'Inter'; font-size: 11px; letter-spacing:0.14em; text-transform: uppercase; color: var(--meta); font-weight: 700;">LINGUIST REVIEW</div>
+        <div style="font-family:'EB Garamond', serif; font-size: 28px; color: var(--teal-900); margin-top: 4px; font-weight: 500;">Martí Cardona</div>
+        <div style="font-family:'EB Garamond', serif; font-size: 17px; font-style: italic; color: var(--meta); margin-top: 4px;">
+          Biblical languages, Universitat de Barcelona · 18y field
+        </div>
+
+        <div style="margin-top: 22px; display:flex; gap: 8px;">
+          <span class="seal" style="padding: 6px 10px; font-size: 12px;"><span class="mono" style="font-size: 10px;">UBS</span> Credentialed 2018</span>
+          <span class="seal" style="padding: 6px 10px; font-size: 12px;"><span class="mono" style="font-size: 10px;">BEC</span> Editor 2021&ndash;</span>
+        </div>
+
+        <div style="margin-top: 24px; padding: 16px; background: var(--paper-2); border-radius: 8px; font-family:'EB Garamond', serif; font-size: 15px; line-height: 1.5; color: var(--teal-900);">
+          <span style="font-family:'Inter'; font-size: 10px; font-weight: 700; letter-spacing:0.14em; text-transform: uppercase; color: var(--coral);">NOTES · 3 PERICOPES</span>
+          <p style="margin: 8px 0 0;">v.28 · accepted AI draft with "conjuntament" → preserves the συν- prefix reading.</p>
+          <p style="margin: 6px 0 0; font-style: italic; color: var(--meta);">v.30 · flagged passive voice in Catalan as stylistic; kept AI choice.</p>
+        </div>
+
+        <div style="margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--hairline); display:flex; justify-content: space-between; align-items:center;">
+          <div style="font-family:'JetBrains Mono'; font-size: 12px; color: var(--meta);">SIGNED · 2026-03-12 · sig-rom08-ca-MC</div>
+          <div style="font-family:'Inter'; font-size: 12px; font-weight: 600; color: var(--teal-700);">View full trail →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">19 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     20 · Section divider — Economy
+     ══════════════════════════════════════════════════════════════ -->
+<section class="dark" data-label="Section · Economy">
+  <div class="top-rule"></div>
+  <div class="slide-frame" style="justify-content: center;">
+    <div class="slide-eyebrow">§ Part five</div>
+    <h2 class="slide-title" style="font-size: 200px; margin-top: 32px;">
+      Economy.
+    </h2>
+    <div class="slide-sub" style="margin-top: 40px; max-width: 1400px;">
+      One credit wallet. AI-draft pricing at API cost × a known margin. No surprise bills.
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">20 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     21 · Credit wallet
+     ══════════════════════════════════════════════════════════════ -->
+<section class="tan" data-label="Credit wallet">
+  <div class="slide-frame" style="padding: 72px 96px;">
+    <div class="slide-eyebrow"><span class="dot"></span>Credit wallet</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      One wallet, every commission.
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 48px; flex: 1; align-items: start;">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-700);">
+          Credits live in your workspace wallet. Any commission &mdash;
+          a pericope analytical, a book Reader's, a Linguist review &mdash;
+          spends from the same balance. Top up in packs; you see the
+          confirm sheet before anything is charged.
+        </div>
+
+        <div style="display:flex; gap: 14px; margin-top: 36px;">
+          <div style="padding: 20px 24px; background: #fff; border: 1px solid var(--hairline); border-radius: 10px; min-width: 180px;">
+            <div style="font-family:'Inter'; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta); font-weight: 700;">STARTER</div>
+            <div style="font-family:'EB Garamond', serif; font-size: 48px; color: var(--teal-900); line-height: 1; font-weight: 500; margin-top: 8px;">50<span style="font-size: 18px; color: var(--meta); margin-left: 6px; font-style: italic;">cr</span></div>
+            <div style="margin-top: 6px; font-family:'Inter'; font-size: 13px; color: var(--meta);">$5 · no bonus</div>
+          </div>
+          <div style="padding: 20px 24px; background: var(--teal-900); color: var(--paper); border: 1px solid var(--teal-900); border-radius: 10px; min-width: 180px;">
+            <div style="font-family:'Inter'; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); font-weight: 700;">STUDY</div>
+            <div style="font-family:'EB Garamond', serif; font-size: 48px; line-height: 1; font-weight: 500; margin-top: 8px;">200<span style="font-size: 18px; color: var(--cyan-soft); margin-left: 6px; font-style: italic;">cr</span></div>
+            <div style="margin-top: 6px; font-family:'Inter'; font-size: 13px; color: #9fb3b7;">$15 · +25 bonus</div>
+          </div>
+          <div style="padding: 20px 24px; background: #fff; border: 1px solid var(--hairline); border-radius: 10px; min-width: 180px;">
+            <div style="font-family:'Inter'; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta); font-weight: 700;">INSTITUTION</div>
+            <div style="font-family:'EB Garamond', serif; font-size: 48px; color: var(--teal-900); line-height: 1; font-weight: 500; margin-top: 8px;">1,000<span style="font-size: 18px; color: var(--meta); margin-left: 6px; font-style: italic;">cr</span></div>
+            <div style="margin-top: 6px; font-family:'Inter'; font-size: 13px; color: var(--meta);">$60 · +200 bonus</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- topbar chip mock -->
+        <div style="padding: 22px 26px; background: #fff; border: 1px solid var(--hairline); border-radius: 12px; font-family:'Inter';">
+          <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--meta); margin-bottom: 14px;">TOPBAR · LIVE</div>
+          <div style="display:flex; gap: 12px; align-items:center;">
+            <div style="flex:1; padding: 8px 12px; border: 1px solid var(--hairline); border-radius: 6px; color: var(--meta); font-size: 13px;">Search the library…</div>
+            <div class="wallet-chip">
+              <span class="diamond"></span>
+              <span style="font-variant-numeric: tabular-nums;">312&nbsp;cr</span>
+            </div>
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--coral), #9e4924); color: #fff; display:flex; align-items:center; justify-content: center; font-weight: 600; font-size: 14px;">M</div>
+          </div>
+        </div>
+
+        <!-- confirm sheet mock -->
+        <div style="margin-top: 24px; padding: 22px 26px; background: #fff; border: 1px solid var(--hairline); border-radius: 12px; box-shadow: 0 18px 50px rgba(6,42,48,0.1);">
+          <div style="font-family:'Inter'; font-size: 11px; font-weight: 700; letter-spacing:0.14em; text-transform:uppercase; color: var(--coral);">CONFIRM SPEND</div>
+          <div style="font-family:'EB Garamond', serif; font-size: 24px; color: var(--teal-900); margin-top: 6px; font-weight: 500;">Analytical · Rom 8:28–30 · Català</div>
+
+          <div style="margin-top: 20px; font-family:'Inter'; font-size: 13px;">
+            <div style="display:flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--hairline);">
+              <span style="color: var(--meta);">API cost</span>
+              <span style="font-variant-numeric: tabular-nums;">~$0.30</span>
+            </div>
+            <div style="display:flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--hairline);">
+              <span style="color: var(--meta);">Margin (100%)</span>
+              <span style="font-variant-numeric: tabular-nums;">~$0.30</span>
+            </div>
+            <div style="display:flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); font-weight: 600; color: var(--teal-900);">
+              <span>You pay</span>
+              <span style="font-variant-numeric: tabular-nums;">60 cr · ~30 min</span>
+            </div>
+          </div>
+          <div style="margin-top: 18px; padding: 10px 14px; background: var(--teal-900); color: var(--paper); border-radius: 6px; font-family:'Inter'; font-size: 13px; font-weight: 600; text-align: center; letter-spacing: 0.04em;">
+            Confirm &middot; 60 cr
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">21 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     22 · Commission anything — AI
+     ══════════════════════════════════════════════════════════════ -->
+<section data-label="Commission anything">
+  <div class="top-rule"></div>
+  <div class="slide-frame">
+    <div class="slide-eyebrow"><span class="dot"></span>Commission flow</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      Commission anything.<br><em>Delivered in minutes.</em>
+    </h2>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 56px;">
+      <div class="mode-card" style="padding: 32px;">
+        <div class="mc-letter" style="font-size: 64px;">C</div>
+        <div class="mc-kind">Reader's · Mode C</div>
+        <div class="mc-title" style="font-size: 30px;">TANhub Reader</div>
+        <div class="mc-body" style="font-size: 16px;">Single-pass Sonnet draft &mdash; naturalized target-language prose.</div>
+        <div style="margin-top: 24px; display:flex; justify-content: space-between; font-family:'Inter'; font-size: 12px; font-weight: 600; color: var(--teal-900);">
+          <span>~2 hours</span><span>~12 cr · pericope</span>
+        </div>
+      </div>
+      <div class="mode-card" style="padding: 32px;">
+        <div class="mc-letter" style="font-size: 64px;">B</div>
+        <div class="mc-kind">Analytical · Mode B</div>
+        <div class="mc-title" style="font-size: 30px;">Analytical Engine</div>
+        <div class="mc-body" style="font-size: 16px;">Multi-pass Opus run &mdash; fidelity, morphology, lexical apparatus.</div>
+        <div style="margin-top: 24px; display:flex; justify-content: space-between; font-family:'Inter'; font-size: 12px; font-weight: 600; color: var(--teal-900);">
+          <span>~30 minutes</span><span>~60 cr · pericope</span>
+        </div>
+      </div>
+      <div class="mode-card" style="padding: 32px;">
+        <div class="mc-letter" style="font-size: 64px;">D</div>
+        <div class="mc-kind">Annotated · Mode D</div>
+        <div class="mc-title" style="font-size: 30px;">Annotated Engine</div>
+        <div class="mc-body" style="font-size: 16px;">Two-pass Opus &mdash; Reader's prose + layered footnotes.</div>
+        <div style="margin-top: 24px; display:flex; justify-content: space-between; font-family:'Inter'; font-size: 12px; font-weight: 600; color: var(--teal-900);">
+          <span>~10 minutes</span><span>~18 cr · pericope</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 48px; padding: 28px 32px; background: var(--teal-900); color: var(--paper); border-radius: 12px; display:flex; gap: 36px; align-items:center;">
+      <div style="flex: 1;">
+        <div style="font-family:'Inter'; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); font-weight: 700;">BOOK-LEVEL COMMISSION</div>
+        <div style="font-family:'EB Garamond', serif; font-size: 32px; margin-top: 6px; font-weight: 500;">Commission a whole book &mdash; every pericope, one mode, one language.</div>
+        <div style="margin-top: 10px; font-family:'EB Garamond', serif; font-size: 17px; color: #9fb3b7; font-style: italic; line-height: 1.45;">
+          e.g. Romans · Catalan · Annotated = 32 pericopes × ~18 cr = ~576 cr · delivered in ~6 hours.
+          Upgrade any to Linguist Reviewed after the fact.
+        </div>
+      </div>
+      <div style="display:flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+        <div style="font-family:'EB Garamond', serif; font-size: 56px; color: var(--cyan); font-weight: 500; line-height: 1;">~576 cr</div>
+        <div style="font-family:'Inter'; font-size: 13px; color: #9fb3b7;">~6h · Annotated · Catalan</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">22 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     23 · Collections
+     ══════════════════════════════════════════════════════════════ -->
+<section class="tan" data-label="Collections">
+  <div class="slide-frame" style="padding: 72px 96px;">
+    <div class="slide-eyebrow"><span class="dot"></span>Beyond the 66</div>
+    <h2 class="slide-title" style="font-size: 72px;">
+      The canon is the <em>start</em>, not the shelf.
+    </h2>
+
+    <div style="margin-top: 48px; font-family:'EB Garamond', serif; font-size: 26px; line-height: 1.5; color: var(--teal-700); max-width: 1400px;">
+      Collections extend the workbench to the broader textual world
+      scholars and translators actually read alongside Scripture &mdash;
+      each with the same pericope model, modes, and seal apparatus.
+    </div>
+
+    <div class="coll-pills">
+      <span class="coll-pill solid">Protestant canon · 66</span>
+      <span class="coll-pill">Deuterocanon · 10</span>
+      <span class="coll-pill">Preterocanonical · 14 <span class="ph" style="background:#f5d682;">growing</span></span>
+      <span class="coll-pill">Dead Sea Scrolls</span>
+      <span class="coll-pill">Ancient Near Eastern texts</span>
+      <span class="coll-pill coral">Apostolic Fathers</span>
+      <span class="coll-pill">Church Fathers · reception</span>
+      <span class="coll-pill">Nag Hammadi</span>
+      <span class="coll-pill">Vernacular lectionaries</span>
+      <span class="coll-pill">Samaritan &amp; Peshitta strands</span>
+    </div>
+
+    <div style="margin-top: 56px; display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;">
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 38px; color: var(--teal-900); font-weight: 500;">1 Enoch</div>
+        <div style="font-family:'EB Garamond', serif; font-size: 17px; line-height: 1.5; color: var(--teal-700); margin-top: 8px; font-style: italic;">
+          Geʽez source, English parallel, pericope-level drawer &mdash; same vocabulary as Romans.
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 38px; color: var(--teal-900); font-weight: 500;">Didache</div>
+        <div style="font-family:'EB Garamond', serif; font-size: 17px; line-height: 1.5; color: var(--teal-700); margin-top: 8px; font-style: italic;">
+          Greek manuscript, reception by the Fathers, modern commentary.
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'EB Garamond', serif; font-size: 38px; color: var(--teal-900); font-weight: 500;">Odes of Solomon</div>
+        <div style="font-family:'EB Garamond', serif; font-size: 17px; line-height: 1.5; color: var(--teal-700); margin-top: 8px; font-style: italic;">
+          Syriac source, hymn-form pericope divisions, earliest reception notes.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span class="mark">WORLDMISSION.MEDIA</span>
+    <span class="page">23 / 24</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     24 · Thank you
+     ══════════════════════════════════════════════════════════════ -->
+<section class="dark" data-label="Thank you">
+  <div class="top-rule"></div>
+  <div class="slide-frame" style="justify-content: center; padding: 160px 160px;">
+    <div class="slide-eyebrow"><span class="dot"></span>Thank you</div>
+
+    <div class="pull" style="margin-top: 48px; font-size: 96px; line-height: 1.05; color: var(--paper); max-width: 1500px;">
+      <span style="color: var(--cyan); font-size: 180px; vertical-align: -26px; margin-right: 12px; line-height: 0;">“</span>
+      Every passage, every language, <em style="color: var(--cyan-soft);">open to study.</em>
+    </div>
+
+    <div style="margin-top: 100px; display:grid; grid-template-columns: 1fr 1fr; gap: 64px;">
+      <div>
+        <div style="font-family:'Inter'; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); font-weight: 700;">Contact</div>
+        <div style="font-family:'EB Garamond', serif; font-size: 42px; margin-top: 8px; color: var(--paper); font-weight: 500;">hello@worldmission.media</div>
+        <div style="font-family:'EB Garamond', serif; font-size: 20px; margin-top: 14px; color: #b9cacd; font-style: italic;">Book a walkthrough · propose a language · pilot a pericope.</div>
+      </div>
+      <div>
+        <div style="font-family:'Inter'; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); font-weight: 700;">Live platform</div>
+        <div style="font-family:'EB Garamond', serif; font-size: 42px; margin-top: 8px; color: var(--paper); font-weight: 500;">worldmission.media</div>
+        <div style="font-family:'EB Garamond', serif; font-size: 20px; margin-top: 14px; color: #b9cacd; font-style: italic;">Sign-up is open · 50 starter credits on first login.</div>
+      </div>
+    </div>
+
+    <div style="position:absolute; bottom: 80px; left: 160px; right: 160px; display:flex; justify-content: space-between; align-items: center;">
+      <span class="mark" style="font-family:'Inter'; font-weight: 600; color: var(--paper); font-size: 14px; letter-spacing: 0.08em;">WORLDMISSION · MEDIA</span>
+      <span style="font-family:'Inter'; font-size: 13px; color: #7a9096; font-variant-numeric: tabular-nums;">24 / 24</span>
+    </div>
+  </div>
+</section>
+
+<!-- rest of slides continue — pattern established. We'll build in next file. -->
+
+</deck-stage>
+
+<script>
+// Randomize mosaic fills for decorative accuracy.
+(function(){
+  const pattern = (cells, pct) => {
+    const cls = ['','c','c','c','b','b','d','','', ''];
+    let html = '';
+    for (let i=0; i<cells; i++) {
+      const p = Math.random();
+      let k = '';
+      if (p < pct.d) k = 'd';
+      else if (p < pct.d + pct.b) k = 'b';
+      else if (p < pct.d + pct.b + pct.c) k = 'c';
+      html += '<span class="' + k + '"></span>';
+    }
+    return html;
+  };
+  const a = document.getElementById('mosaicA');
+  const b = document.getElementById('mosaicB');
+  if (a) a.innerHTML = pattern(240, {d:0.12,b:0.18,c:0.28});
+  if (b) b.innerHTML = pattern(96, {d:0.05,b:0.08,c:0.14});
+})();
+</script>
+
+</body>
+</html>

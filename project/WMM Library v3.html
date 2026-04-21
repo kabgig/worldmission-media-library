@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WorldMission.Media · Library · v2 editorial</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="library-v2.css">
+<link rel="stylesheet" href="v2/collection-page.css">
+<link rel="stylesheet" href="v2/collection-article.css">
+<link rel="stylesheet" href="didache-reader.css?v=4">
+<link rel="stylesheet" href="wallet.css?v=3">
+<link rel="stylesheet" href="notifications.css?v=1">
+<link rel="stylesheet" href="v2/saved-studies.css?v=1">
+<link rel="stylesheet" href="v2/recently-opened.css?v=1">
+<link rel="stylesheet" href="v2/share.css?v=1">
+<meta name="ext-resource-dependency" content="assets/biblica-logo.png" data-resource-id="biblicaLogo" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="data.js?v=3"></script>
+<script src="data-v2.js?v=2"></script>
+<script src="analyticalStudies.js"></script>
+<script src="v2/i18n.js"></script>
+<script src="v2/pericopeData.js?v=2"></script>
+<script src="v2/rom8Products.js?v=1"></script>
+</head>
+<body class="theme-tan">
+
+<template id="__bundler_thumbnail" data-bg-color="#F0F2F2">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#F0F2F2"/>
+    <!-- Card silhouette -->
+    <rect x="260" y="120" width="680" height="560" rx="10" fill="#ffffff" stroke="#d9dfe1" stroke-width="2"/>
+    <!-- Title bar -->
+    <rect x="310" y="180" width="320" height="14" rx="3" fill="#062A30"/>
+    <rect x="310" y="210" width="480" height="8" rx="2" fill="#9aa6a9"/>
+    <!-- Coverage mosaic (abstract pericope grid) -->
+    <g transform="translate(310 270)">
+      <g fill="#bfe2e8">
+        <rect x="0"   y="0"  width="28" height="28" rx="3"/>
+        <rect x="70"  y="0"  width="28" height="28" rx="3"/>
+        <rect x="140" y="0"  width="28" height="28" rx="3"/>
+        <rect x="280" y="0"  width="28" height="28" rx="3"/>
+        <rect x="350" y="0"  width="28" height="28" rx="3"/>
+        <rect x="0"   y="70" width="28" height="28" rx="3"/>
+        <rect x="140" y="70" width="28" height="28" rx="3"/>
+        <rect x="210" y="70" width="28" height="28" rx="3"/>
+        <rect x="420" y="70" width="28" height="28" rx="3"/>
+        <rect x="70"  y="140" width="28" height="28" rx="3"/>
+        <rect x="280" y="140" width="28" height="28" rx="3"/>
+        <rect x="420" y="140" width="28" height="28" rx="3"/>
+      </g>
+      <g fill="#26828f">
+        <rect x="35"  y="0"   width="28" height="28" rx="3"/>
+        <rect x="210" y="0"   width="28" height="28" rx="3"/>
+        <rect x="315" y="0"   width="28" height="28" rx="3"/>
+        <rect x="70"  y="70"  width="28" height="28" rx="3"/>
+        <rect x="280" y="70"  width="28" height="28" rx="3"/>
+        <rect x="350" y="70"  width="28" height="28" rx="3"/>
+        <rect x="385" y="70"  width="28" height="28" rx="3"/>
+        <rect x="140" y="140" width="28" height="28" rx="3"/>
+        <rect x="315" y="140" width="28" height="28" rx="3"/>
+      </g>
+      <g fill="#0a3f48">
+        <rect x="105" y="0"   width="28" height="28" rx="3"/>
+        <rect x="245" y="0"   width="28" height="28" rx="3"/>
+        <rect x="385" y="0"   width="28" height="28" rx="3"/>
+        <rect x="35"  y="70"  width="28" height="28" rx="3"/>
+        <rect x="105" y="70"  width="28" height="28" rx="3"/>
+        <rect x="35"  y="140" width="28" height="28" rx="3"/>
+        <rect x="210" y="140" width="28" height="28" rx="3"/>
+        <rect x="245" y="140" width="28" height="28" rx="3"/>
+        <rect x="385" y="140" width="28" height="28" rx="3"/>
+      </g>
+    </g>
+    <!-- Featured highlight pin -->
+    <rect x="349" y="339" width="30" height="30" rx="4" fill="none" stroke="#3DCADC" stroke-width="3"/>
+    <!-- Footer bars -->
+    <rect x="310" y="520" width="220" height="10" rx="2" fill="#c6ced0"/>
+    <rect x="310" y="545" width="340" height="8"  rx="2" fill="#d9dfe1"/>
+    <rect x="310" y="565" width="280" height="8"  rx="2" fill="#d9dfe1"/>
+    <!-- Accent tab -->
+    <rect x="860" y="180" width="40" height="6" rx="3" fill="#3DCADC"/>
+  </svg>
+</template>
+
+<div id="root"></div>
+
+<!-- v1 components we re-use -->
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="DocCard.jsx"></script>
+<script type="text/babel" src="StudyView.jsx"></script>
+<script type="text/babel" src="AuthorsView.jsx"></script>
+
+<!-- v2 components -->
+<script type="text/babel" src="v2/SealBadge.jsx"></script>
+<script type="text/babel" src="v2/SidebarV2.jsx"></script>
+<script type="text/babel" src="v2/PericopeInput.jsx"></script>
+<script type="text/babel" src="v2/CoverageMap.jsx"></script>
+<script type="text/babel" src="v2/AvailabilityGrid.jsx"></script>
+<script type="text/babel" src="v2/ReferenceMediaStrip.jsx"></script>
+<script type="text/babel" src="v2/ModesBandV2.jsx"></script>
+<script type="text/babel" src="v2/DocCardV2.jsx"></script>
+<script type="text/babel" src="v2/ReaderDrawerV2.jsx"></script>
+<script type="text/babel" src="v2/LanguageModal.jsx"></script>
+<script type="text/babel" src="v2/UserMenu.jsx"></script>
+<script type="text/babel" src="v2/BookCommissionModal.jsx"></script>
+<script type="text/babel" src="v2/PericopeCommissionModal.jsx"></script>
+<script type="text/babel" src="v2/Wallet.jsx"></script>
+<script type="text/babel" src="v2/NotificationsMenu.jsx"></script>
+<script type="text/babel" src="v2/SavedStudiesPage.jsx"></script>
+<script type="text/babel" src="v2/RecentlyOpenedPage.jsx"></script>
+<script type="text/babel" src="v2/BiblicaDrawer.jsx"></script>
+<script type="text/babel" src="v2/ShareCite.jsx"></script>
+<script type="text/babel" src="v2/LibraryMainV2.jsx"></script>
+<script type="text/babel" src="v2/CollectionPage.jsx"></script>
+<script type="text/babel" src="v2/CollectionArticleDrawer.jsx"></script>
+<script src="v2/didacheData.js"></script>
+<script src="v2/odesData.js"></script>
+<script src="v2/enochData.js"></script>
+<script type="text/babel" src="v2/DidacheReader.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "theme": "tan"
+}/*EDITMODE-END*/;
+
+function AppV2() {
+  const [active, setActive] = React.useState('library-all');
+  const [collectionKey, setCollectionKey] = React.useState(null);   // non-null = viewing a collection page
+  const [readerDoc, setReaderDoc] = React.useState(null);           // non-null = long-form reader (e.g. 'didache')
+  const [articleKey, setArticleKey] = React.useState(null);          // non-null = article drawer open
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+
+  // Build reader docMeta for a clicked doc, or return null if this doc shouldn't open the reader.
+  // Didache → native reader. Odes of Solomon → reader with Catalan Odes 11/12 data. Other patristic → reader reusing Didache body as placeholder.
+  function readerMetaForDoc(d) {
+    if (!d) return null;
+    if (d.id === 'didache') return { id: 'didache' }; // native Didache
+    if (d.id === 'enoch-1' || d.id === 'parabiblical-1-enoch' || d.id === '1-enoch') {
+      return {
+        id: 'enoch-1',
+        title: '1 Enoch · The Book of the Watchers, the Parables, the Astronomical Book, the Dream-Visions, the Epistle',
+        subtitle: '1 Enoch · Ethiopic, 3rd c. BCE — 1st c. CE',
+        lede: 'Five books gathered under the name of the seventh from Adam. Preserved complete only in Ge\u02bcez, with Greek fragments (Codex Panopolitanus, Chester Beatty) and Aramaic fragments (4QEn\u1d43\u2013\u1d4d) confirming the text\u2019s 3rd-c. BCE origin. Quoted by Jude, echoed in Matthew and 2 Peter, read as scripture by Tertullian — the most consequential book the canon excluded. This edition presents the Book of the Watchers (chs 1\u201316) in English and Ge\u02bcez, with chapters 17\u2013108 in preparation.',
+        collection: 'Preterocanonical Library',
+        collectionKey: 'parabiblical',
+        manuscript: 'Bodleian Ge\u02bcez mss (Bodl. 5, Bodl. 6, Abb. 55) · collated against 4QEn\u1d43 (Aramaic) and Codex Panopolitanus (Greek)',
+        edition: 'Charles 1917 base · WMM critical ed. 2026 (in progress, eds. M. Bekele & A. Erho)',
+        langs: 'Ge\u02bcez · Greek · Aramaic · English · Spanish (pending)',
+        languages: [
+          { key: 'en',  label: 'English',    dir: 'ltr', sub: 'R.H. Charles 1917' },
+          { key: 'gez', label: 'Ge\u02bcez', dir: 'ltr', sub: 'Bodleian mss · Uhlig 1984', fontFamily: '"Noto Sans Ethiopic","Abyssinica SIL",serif' }
+        ],
+        chapters: (window.ENOCH_DATA && window.ENOCH_DATA.CHAPTERS) || null
+      };
+    }
+    if (d.id === 'patristic-odes-of-solomon' || d.id === 'parabiblical-odes-of-solomon' || d.id === 'odes') {
+      return {
+        id: 'odes',
+        title: 'Odes de Salomó',
+        subtitle: 'Odes of Solomon · Syriac, 1st–2nd c.',
+        lede: 'Una de les col·leccions himnològiques cristianes més antigues conegudes — 42 odes redescobertes en siríac al segle XX. Aquesta edició presenta les odes 11 i 12 en català, traduïdes del text de Harris-Mingana. La resta de l\u2019edició crítica catalana és en preparació.',
+        collection: 'Pre-Nicene Fathers',
+        collectionKey: 'patristic',
+        manuscript: 'Codex Nitriensis (Brit. Mus. Add. 14538) · Papir Bodmer XI',
+        edition: 'Harris-Mingana base · TANhub Català 2026 (en curs)',
+        langs: 'Syriac · Greek · English · Català (odes 11–12)',
+        chapters: (window.ODES_DATA && window.ODES_DATA.CHAPTERS) || null
+      };
+    }
+    if (d.tradition === 'patristic') {
+      return {
+        id: d.id,
+        title: d.title,
+        subtitle: d.author && d.author !== 'Anonymous' ? d.author : (d.dates || ''),
+        lede: 'A work from the Pre-Nicene corpus, read here in the TANhub critical edition chrome. The body text is a placeholder excerpt from the Didache while the full edition of ' + d.title + ' is being prepared.',
+        collection: d.collection || 'Pre-Nicene Fathers',
+        manuscript: d.author && d.author !== 'Anonymous' ? ('Attributed to ' + d.author) : 'Manuscript tradition in preparation',
+        edition: 'TANhub ' + (new Date().getFullYear()) + ' · editor TBD',
+        langs: (d.langs || ['GRC','EN']).join(' · ') + ' (pending)'
+      };
+    }
+    if (d.tradition === 'parabiblical') {
+      // Stub reader for parabiblical books beyond 1 Enoch / Odes.
+      return {
+        id: d.id,
+        title: d.title,
+        subtitle: d.author && d.author !== 'Anonymous' ? d.author : (d.dates || ''),
+        lede: 'A work from the Preterocanonical corpus. The full critical edition of ' + d.title + ' is in preparation — this page reserves its place in the Library and surfaces manuscript and edition metadata while the body is commissioned.',
+        collection: d.collection || 'Preterocanonical Library',
+        collectionKey: 'parabiblical',
+        manuscript: d.author && d.author !== 'Anonymous' ? ('Attributed to ' + d.author) : 'Manuscript tradition in preparation',
+        edition: 'WMM ' + (new Date().getFullYear()) + ' · editor TBD',
+        langs: (d.langs || ['GRC','EN']).join(' · ') + ' (pending)'
+      };
+    }
+    return null;
+  }
+  const [pericopeMeta, setPericopeMeta] = React.useState(null);
+  const [openStudyId, setOpenStudyId] = React.useState(null);
+  const [commissionRef, setCommissionRef] = React.useState(null);
+  const [bookCommissionRef, setBookCommissionRef] = React.useState(null);
+  const [biblicaState, setBiblicaState] = React.useState({ open: false, p: null, lang: 'en' });
+  const [tweaksOn, setTweaksOn] = React.useState(false);
+  const [theme, setTheme] = React.useState(TWEAK_DEFAULTS.theme || 'tan');
+
+  // Auth + language state
+  const [signedIn, setSignedIn] = React.useState(true); // start signed-in so Jordan Reed is visible
+  const [userMenuOpen, setUserMenuOpen] = React.useState(false);
+  const [langModalOpen, setLangModalOpen] = React.useState(false);
+  const [signInOpen, setSignInOpen] = React.useState(false);
+
+  // Sidebar collapse (persisted)
+  const [sidebarCollapsed, setSidebarCollapsed] = React.useState(() => {
+    try { return localStorage.getItem('wmm.sidebar.collapsed') === '1'; } catch { return false; }
+  });
+  React.useEffect(() => {
+    try { localStorage.setItem('wmm.sidebar.collapsed', sidebarCollapsed ? '1' : '0'); } catch {}
+    document.body.classList.toggle('sidebar-collapsed', sidebarCollapsed);
+  }, [sidebarCollapsed]);
+  // Keyboard shortcut: [ toggles the sidebar
+  React.useEffect(() => {
+    const onKey = (e) => {
+      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      if (e.key === '[' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        setSidebarCollapsed(c => !c);
+      }
+    };
+    const onToggle = () => setSidebarCollapsed(c => !c);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('wmm:toggle-sidebar', onToggle);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('wmm:toggle-sidebar', onToggle);
+    };
+  }, []);
+
+  // Force re-render when UI language changes
+  const I = window.useI18n();
+
+  React.useEffect(() => { document.body.className = 'theme-' + theme; }, [theme]);
+
+  React.useEffect(() => {
+    const h = (e) => {
+      const d = e.data || {};
+      if (d.type === '__activate_edit_mode') setTweaksOn(true);
+      else if (d.type === '__deactivate_edit_mode') setTweaksOn(false);
+    };
+    window.addEventListener('message', h);
+    window.parent.postMessage({ type:'__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', h);
+  }, []);
+
+  const setThemeAndPersist = (t) => {
+    setTheme(t);
+    window.parent.postMessage({ type:'__edit_mode_set_keys', edits:{ theme: t } }, '*');
+  };
+
+  // When a pericope is opened, build a meta object the ReaderDrawer can use.
+  // LUMO covers the 4 Gospels + Acts only (in all dub languages).
+  const openPericope = (ref) => {
+    const label = (ref.book || 'ref').toUpperCase() +
+      ' ' + (ref.chap || '') +
+      (ref.v1 ? ':' + ref.v1 : '') +
+      (ref.v2 ? '–' + ref.v2 : '');
+    const hasLumo = ['mat','mrk','luk','jhn','act'].includes(ref.book);
+    // Coverage state controls which products are available:
+    //   'sealed' → C, B, D + Linguist Reviewed
+    //   'b'      → C, B (no D yet)
+    //   'c'      → C only (light-blue squares on the map)
+    //   default  → sealed (for the hand-tuned Rom 8:28–30 demo)
+    const state = ref.state || 'sealed';
+    setPericopeMeta({
+      label,
+      hasLumo,
+      state,
+      seals: ref.seals || [],
+      displayLang: 'Català',
+      initialProduct: ref.product || null,
+      initialReviewed: !!ref.reviewed
+    });
+    setOpenStudyId(ref.studyId || null);
+    setDrawerOpen(true);
+  };
+
+  const openCommission = (ref) => setCommissionRef(ref);
+  const openBookCommission = (ref) => setBookCommissionRef(ref);
+  const openBiblica = (p, lang) => setBiblicaState({ open: true, p, lang: lang || 'en' });
+  const closeBiblica = () => setBiblicaState(s => ({ ...s, open: false }));
+
+  return (
+    <div className="app">
+      <WmmSidebarV2 active={collectionKey ? `trad-${collectionKey}` : active} onNav={(k) => { setActive(k); setCollectionKey(null); setReaderDoc(null); }} onOpenCollection={(k) => { setCollectionKey(k); setReaderDoc(null); window.scrollTo(0,0); }}/>
+      {readerDoc ? (
+        <DidacheReader
+          docMeta={readerDoc && readerDoc.id !== 'didache' ? readerDoc : null}
+          onBack={() => { setReaderDoc(null); }}
+          onOpenCollection={(k) => { setReaderDoc(null); setCollectionKey(k); window.scrollTo(0,0); }}
+          onOpenPericope={openPericope}
+        />
+      ) : collectionKey ? (
+        <CollectionPage
+          traditionKey={collectionKey}
+          onBack={() => setCollectionKey(null)}
+          onOpenDoc={(d) => { const meta = readerMetaForDoc(d); if (meta) { setReaderDoc(meta); setCollectionKey(null); window.scrollTo(0,0); return; } setOpenStudyId(null); setPericopeMeta(null); setDrawerOpen(true); }}
+          onCommissionBook={openBookCommission}
+          onOpenArticle={(k) => setArticleKey(k)}
+          onOpenRelated={(k) => { setCollectionKey(k); window.scrollTo(0,0); }}
+          signedIn={signedIn}
+          onOpenLanguageModal={() => setLangModalOpen(true)}
+          onOpenSignIn={() => setSignInOpen(true)}
+          onOpenUserMenu={() => setUserMenuOpen(o => !o)}
+          userMenuOpen={userMenuOpen}
+          onCloseUserMenu={() => setUserMenuOpen(false)}
+          onSignOut={() => { setSignedIn(false); setUserMenuOpen(false); }}
+        />
+      ) : active === 'saved' ? (
+        <SavedStudiesPage
+          onBack={() => setActive('library-all')}
+          onOpenDoc={(d) => { const meta = readerMetaForDoc(d); if (meta) { setReaderDoc(meta); window.scrollTo(0,0); return; } setOpenStudyId(null); setPericopeMeta(null); setDrawerOpen(true); }}
+          onOpenPericope={openPericope}
+          onOpenCollection={(k) => { setCollectionKey(k); window.scrollTo(0,0); }}
+          signedIn={signedIn}
+          onOpenLanguageModal={() => setLangModalOpen(true)}
+          onOpenSignIn={() => setSignInOpen(true)}
+          onOpenUserMenu={() => setUserMenuOpen(o => !o)}
+          userMenuOpen={userMenuOpen}
+          onCloseUserMenu={() => setUserMenuOpen(false)}
+          onSignOut={() => { setSignedIn(false); setUserMenuOpen(false); }}
+        />
+      ) : active === 'recent' ? (
+        <RecentlyOpenedPage
+          onBack={() => setActive('library-all')}
+          onOpenDoc={(d) => { const meta = readerMetaForDoc(d); if (meta) { setReaderDoc(meta); window.scrollTo(0,0); return; } setOpenStudyId(null); setPericopeMeta(null); setDrawerOpen(true); }}
+          onOpenPericope={openPericope}
+          onOpenCollection={(k) => { setCollectionKey(k); window.scrollTo(0,0); }}
+          signedIn={signedIn}
+          onOpenLanguageModal={() => setLangModalOpen(true)}
+          onOpenSignIn={() => setSignInOpen(true)}
+          onOpenUserMenu={() => setUserMenuOpen(o => !o)}
+          userMenuOpen={userMenuOpen}
+          onCloseUserMenu={() => setUserMenuOpen(false)}
+          onSignOut={() => { setSignedIn(false); setUserMenuOpen(false); }}
+        />
+      ) : (
+      <LibraryMainV2
+        onOpenDoc={(d) => { const meta = readerMetaForDoc(d); if (meta) { setReaderDoc(meta); window.scrollTo(0,0); return; } setOpenStudyId(null); setPericopeMeta(null); setDrawerOpen(true); }}
+        onOpenStudy={(id) => { setOpenStudyId(id); setDrawerOpen(true); }}
+        onOpenPericope={openPericope}
+        onCommission={openCommission}
+        onCommissionBook={openBookCommission}
+        onOpenBiblica={openBiblica}
+        onOpenCollection={(k) => { setCollectionKey(k); window.scrollTo(0,0); }}
+        signedIn={signedIn}
+        onOpenLanguageModal={() => setLangModalOpen(true)}
+        onOpenSignIn={() => setSignInOpen(true)}
+        onOpenUserMenu={() => setUserMenuOpen(o => !o)}
+        userMenuOpen={userMenuOpen}
+        onCloseUserMenu={() => setUserMenuOpen(false)}
+        onSignOut={() => { setSignedIn(false); setUserMenuOpen(false); }}
+      />
+      )}
+
+      <CollectionArticleDrawer
+        open={!!articleKey}
+        traditionKey={articleKey}
+        onClose={() => setArticleKey(null)}
+      />
+
+      <ReaderDrawerV2
+        open={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        openStudyId={openStudyId}
+        pericopeMeta={pericopeMeta}
+      />
+
+      {commissionRef && (
+        <AvailabilityGrid
+          target={commissionRef}
+          onClose={() => setCommissionRef(null)}
+          onOpen={({ref}) => { setCommissionRef(null); openPericope(ref); }}
+          onCommission={() => { /* request fired */ setCommissionRef(null); }}
+        />
+      )}
+
+      {bookCommissionRef && (
+        <BookCommissionModal
+          target={bookCommissionRef}
+          onClose={() => setBookCommissionRef(null)}
+          onSubmit={() => setBookCommissionRef(null)}
+        />
+      )}
+
+      <BiblicaDrawer
+        open={biblicaState.open}
+        pericope={biblicaState.p}
+        coverLang={biblicaState.lang}
+        onClose={closeBiblica}
+        onCommission={(p) => {
+          closeBiblica();
+          if (p && p.whole) {
+            openBookCommission(p);
+          } else {
+            openCommission(p);
+          }
+        }}
+      />
+
+      <LanguageModal open={langModalOpen} onClose={() => setLangModalOpen(false)} />
+      <SignInModal
+        open={signInOpen}
+        onClose={() => setSignInOpen(false)}
+        onSuccess={() => { setSignedIn(true); }}
+      />
+
+      <div className={'wmm-tweaks '+(tweaksOn?'on':'')}>
+        <h5>Theme</h5>
+        <div className="theme-row">
+          {[
+            {k:'tan',    label:'TANhub',   top:'#fff',     body:'#F0F2F2', accent:'#3DCADC'},
+            {k:'paper',  label:'Paper',    top:'#fbf7ee',  body:'#f6f1e8', accent:'#b8862e'},
+            {k:'scholar',label:'Scholarly',top:'#141820',  body:'#0f1217', accent:'#d4a24c'}
+          ].map(o => (
+            <div key={o.k} className={'theme-opt '+(theme===o.k?'on':'')} onClick={()=>setThemeAndPersist(o.k)}>
+              <div className="theme-swatch">
+                <div style={{background:o.top}}/>
+                <div style={{background:o.body, position:'relative'}}>
+                  <div style={{position:'absolute',left:6,top:6,width:20,height:3,background:o.accent,borderRadius:2}}/>
+                  <div style={{position:'absolute',left:6,top:12,width:28,height:2,background:'rgba(128,128,128,.35)',borderRadius:2}}/>
+                  <div style={{position:'absolute',left:6,top:17,width:24,height:2,background:'rgba(128,128,128,.3)',borderRadius:2}}/>
+                </div>
+              </div>
+              <div className="theme-label">{o.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <WalletProvider><CiteShareProvider><AppV2/></CiteShareProvider></WalletProvider>
+);
+</script>
+</body>
+</html>

@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TANhub Library · Complete Holdings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #0b0d10;
+    --ink: #13161b;
+    --panel: #181c22;
+    --panel-raised: #1f242c;
+    --rule: #2a3038;
+    --rule-soft: #1e242c;
+    --text: #e8e6df;
+    --text-dim: #9ba29f;
+    --text-faint: #5f6870;
+    --amber: #d4a24c;
+    --amber-deep: #b8862e;
+    --crimson: #b8443a;
+    --sage: #7a9579;
+    --lapis: #5b7aa8;
+    --violet: #8b6d9e;
+    --parchment: #e8dcc4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter Tight', -apple-system, sans-serif;
+    background: var(--void);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 1200px 600px at 15% -10%, rgba(212, 162, 76, 0.06), transparent 60%),
+      radial-gradient(ellipse 1000px 500px at 85% 110%, rgba(184, 68, 58, 0.05), transparent 60%);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  /* ═══════════ MASTHEAD ═══════════ */
+
+  header.masthead {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: end;
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 3rem;
+  }
+
+  .mast-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+  }
+
+  .mast-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .mast-title em {
+    font-style: italic;
+    color: var(--amber);
+    font-weight: 300;
+  }
+
+  .mast-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    letter-spacing: 0.12em;
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .mast-meta b { color: var(--amber); font-weight: 500; }
+
+  .lede {
+    max-width: 780px;
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 1.25rem;
+    line-height: 1.55;
+    color: var(--text-dim);
+    margin-bottom: 3rem;
+  }
+
+  .lede em { color: var(--parchment); font-style: italic; }
+
+  /* ═══════════ STATS ═══════════ */
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 4rem;
+  }
+
+  .stat {
+    background: var(--ink);
+    padding: 1.75rem 1.5rem;
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    line-height: 1;
+    color: var(--parchment);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.35rem;
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+  }
+
+  .stat-note {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    margin-top: 0.4rem;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    line-height: 1.4;
+  }
+
+  /* ═══════════ SECTION HEADS ═══════════ */
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--amber);
+    letter-spacing: 0.18em;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 1.9rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section-sub {
+    font-size: 0.88rem;
+    color: var(--text-faint);
+    margin-left: auto;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+
+  /* ═══════════ TRADITION BLOCKS (the amplification) ═══════════ */
+
+  .tradition {
+    margin-bottom: 3.5rem;
+  }
+
+  .tradition-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-left: 3px solid currentColor;
+    margin-bottom: 1px;
+  }
+
+  .tradition-head[data-trad="hebrew"] { color: var(--sage); }
+  .tradition-head[data-trad="greek"] { color: var(--lapis); }
+  .tradition-head[data-trad="latin"] { color: var(--amber); }
+  .tradition-head[data-trad="patristic"] { color: var(--crimson); }
+  .tradition-head[data-trad="parabiblical"] { color: var(--violet); }
+  .tradition-head[data-trad="qumran"] { color: var(--parchment); }
+
+  .tradition-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .tradition-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.6rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .tradition-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--text-dim);
+    font-size: 1.1rem;
+    margin-left: 0.75rem;
+  }
+
+  .tradition-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: currentColor;
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  .tradition-count b {
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .tradition-body {
+    background: var(--ink);
+    border: 1px solid var(--rule);
+    border-top: none;
+    padding: 1.75rem;
+  }
+
+  /* Collection rows */
+  .coll-list {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .coll {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px dotted var(--rule-soft);
+  }
+
+  .coll:last-child { border-bottom: none; }
+
+  .coll-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+
+  .coll-name small {
+    display: block;
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    font-size: 0.82rem;
+    font-style: italic;
+    color: var(--text-dim);
+    margin-top: 0.15rem;
+    letter-spacing: 0;
+  }
+
+  .coll-docs {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .coll-words {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--amber);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: right;
+  }
+
+  /* Authors grid (for patristic) */
+  .authors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .authors-label {
+    grid-column: 1 / -1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .author {
+    padding: 0.55rem 0.75rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .author-name {
+    font-family: 'Fraunces', serif;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  .author-name small {
+    display: block;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    font-style: italic;
+    margin-top: 0.1rem;
+  }
+
+  .author-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.04em;
+  }
+
+  /* Named works grid (pseudepigrapha + qumran) */
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule-soft);
+  }
+
+  .works-label {
+    grid-column: 1 / -1;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .work {
+    padding: 0.55rem 0.85rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    font-family: 'Fraunces', serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.35;
+  }
+
+  .work small {
+    display: block;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    font-style: italic;
+    margin-top: 0.15rem;
+  }
+
+  /* ═══════════ LANGUAGE BANNER ═══════════ */
+
+  .lang-banner {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--panel) 100%);
+    border: 1px solid var(--rule);
+    padding: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .lang-banner-head {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--amber);
+    letter-spacing: 0.18em;
+    margin-bottom: 1rem;
+  }
+
+  .lang-banner h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .lang-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .lang-chip {
+    padding: 0.5rem 0.85rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    font-family: 'Fraunces', serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 120px;
+  }
+
+  .lang-chip .script {
+    font-size: 1rem;
+    color: var(--parchment);
+  }
+
+  .lang-chip small {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    letter-spacing: 0.05em;
+  }
+
+  /* ═══════════ TOC / QUICK NAV ═══════════ */
+
+  .toc {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .toc-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .toc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+  }
+
+  .toc-links a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--rule);
+    padding-bottom: 0.15rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .toc-links a:hover {
+    color: var(--amber);
+    border-color: var(--amber);
+  }
+
+  /* ═══════════ FOOTER ═══════════ */
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    letter-spacing: 0.12em;
+  }
+
+  footer .amber { color: var(--amber); }
+
+  /* ═══════════ RESPONSIVE ═══════════ */
+
+  @media (max-width: 900px) {
+    .wrap { padding: 2.5rem 1.25rem; }
+    header.masthead { grid-template-columns: 1fr; gap: 0.75rem; }
+    .mast-meta { text-align: left; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .tradition-head { grid-template-columns: 1fr; gap: 0.5rem; }
+    .tradition-count { text-align: left; }
+    .coll { grid-template-columns: 1fr; gap: 0.25rem; }
+    .coll-docs, .coll-words { text-align: left; min-width: 0; }
+    .authors-grid, .works-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+
+  @media (max-width: 550px) {
+    .authors-grid, .works-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ═══════════ MASTHEAD ═══════════ -->
+  <header class="masthead">
+    <div>
+      <div class="mast-id">TANhub · v1.1.0 · Complete Holdings</div>
+      <h1 class="mast-title">The <em>Library</em><br>Full Inventory</h1>
+    </div>
+    <div></div>
+    <div class="mast-meta">
+      ACCENT NETWORK<br>
+      <b>MMXXVI</b><br>
+      ED. DAN
+    </div>
+  </header>
+
+  <p class="lede">
+    The amplified atlas — <em>every collection, every named author, every individual
+    work the library currently holds.</em> Organized by tradition so you can scan for
+    what you need, with live counts pulled from the corpus API.
+  </p>
+
+  <!-- ═══════════ STATS ═══════════ -->
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">1,070</div>
+      <div class="stat-label">Documents</div>
+      <div class="stat-note">across all tiers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">32.9M</div>
+      <div class="stat-label">Words</div>
+      <div class="stat-note">morphology where possible</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">44</div>
+      <div class="stat-label">Named Authors</div>
+      <div class="stat-note">patristic, editorial, traditional</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">29</div>
+      <div class="stat-label">Collections</div>
+      <div class="stat-note">scripture, witness, parabiblical, vernacular</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">18,514</div>
+      <div class="stat-label">Citations</div>
+      <div class="stat-note">cross-referenced</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ QUICK NAV ═══════════ -->
+  <div class="toc">
+    <div class="toc-label">Jump to a tradition</div>
+    <div class="toc-links">
+      <a href="#hebrew">Hebrew Bible &amp; Aramaic</a>
+      <a href="#greek">Greek New Testament</a>
+      <a href="#lxx">Septuagint &amp; Vulgate</a>
+      <a href="#patristic">Pre-Nicene Fathers</a>
+      <a href="#parabiblical">Parabiblical Library</a>
+      <a href="#qumran">Qumran &amp; Dead Sea Scrolls</a>
+      <a href="#vernacular">Vernacular Reference Bibles</a>
+      <a href="#languages">Source Languages</a>
+    </div>
+  </div>
+
+  <!-- ═══════════ I · HEBREW BIBLE ═══════════ -->
+  <section class="tradition" id="hebrew">
+    <div class="tradition-head" data-trad="hebrew">
+      <span class="tradition-tag">I · HEBREW BIBLE · ARAMAIC</span>
+      <h2 class="tradition-title">The Hebrew Scriptures <em>with Aramaic witnesses</em></h2>
+      <span class="tradition-count"><b>92 docs</b><br>5.94M words</span>
+    </div>
+    <div class="tradition-body">
+      <div class="coll-list">
+        <div class="coll">
+          <div class="coll-name">Translators Amalgamated Hebrew OT (TAHOT)
+            <small>Composite Hebrew OT with morphological tagging, prepared for Bible translators.</small>
+          </div>
+          <div class="coll-docs">4 docs</div>
+          <div class="coll-words">5.40M</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Westminster Leningrad Codex (MorphHB)
+            <small>Hebrew Bible from Codex Leningradensis with morphological tagging.</small>
+          </div>
+          <div class="coll-docs">39 docs</div>
+          <div class="coll-words">291K</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Targum Onkelos (Pentateuch)
+            <small>Aramaic translation/paraphrase of the Pentateuch attributed to Onkelos (1st–2nd c. CE).</small>
+          </div>
+          <div class="coll-docs">5 docs</div>
+          <div class="coll-words">251K</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">DSS Variants
+            <small>Dead Sea Scrolls textual variants compared against the Masoretic Text.</small>
+          </div>
+          <div class="coll-docs">8 docs</div>
+          <div class="coll-words">6.2K</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">BHSA Hebrew
+            <small>Biblia Hebraica Stuttgartensia Amstelodamensis — Hebrew Bible with linguistic annotation.</small>
+          </div>
+          <div class="coll-docs">1 doc</div>
+          <div class="coll-words">488</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Targums
+            <small>Aramaic translations and paraphrases of Hebrew Scripture.</small>
+          </div>
+          <div class="coll-docs">1 doc</div>
+          <div class="coll-words">151</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ II · GREEK NT ═══════════ -->
+  <section class="tradition" id="greek">
+    <div class="tradition-head" data-trad="greek">
+      <span class="tradition-tag">II · GREEK NEW TESTAMENT</span>
+      <h2 class="tradition-title">The Greek New Testament <em>five editions + apparatus + Peshitta</em></h2>
+      <span class="tradition-count"><b>139 docs</b><br>6.80M words</span>
+    </div>
+    <div class="tradition-body">
+      <div class="coll-list">
+        <div class="coll">
+          <div class="coll-name">Translators Amalgamated Greek NT (TAGNT)
+            <small>Composite Greek NT with morphological tagging, prepared for Bible translators.</small>
+          </div>
+          <div class="coll-docs">2 docs</div>
+          <div class="coll-words">2.68M</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">THGNT (Greek NT)
+            <small>Tyndale House Greek New Testament — diplomatic edition based on the earliest manuscripts.</small>
+          </div>
+          <div class="coll-docs">2 docs</div>
+          <div class="coll-words">2.68M</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">MorphGNT SBLGNT Edition
+            <small>SBL Greek New Testament with full morphological parsing.</small>
+          </div>
+          <div class="coll-docs">27 docs</div>
+          <div class="coll-words">1.17M</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">NT Critical Apparatus
+            <small>Critical apparatus for the Greek New Testament — variant readings across manuscripts.</small>
+          </div>
+          <div class="coll-docs">27 docs</div>
+          <div class="coll-words">220K</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Byzantine Greek New Testament
+            <small>Greek NT in the Byzantine textual tradition (majority text). Ed. Robinson-Pierpont.</small>
+          </div>
+          <div class="coll-docs">27 docs</div>
+          <div class="coll-words">150K</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Tyndale House Greek NT (THGNT, per-book)
+            <small>Per-book editions of the THGNT — diplomatic edition based on the earliest manuscripts.</small>
+          </div>
+          <div class="coll-docs">27 docs</div>
+          <div class="coll-words">146K</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Peshitta (Syriac New Testament)
+            <small>Syriac NT — the standard Bible of Syriac-speaking Christianity.</small>
+          </div>
+          <div class="coll-docs">27 docs</div>
+          <div class="coll-words">127K</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ III · LXX + VULGATE ═══════════ -->
+  <section class="tradition" id="lxx">
+    <div class="tradition-head" data-trad="latin">
+      <span class="tradition-tag">III · SEPTUAGINT · VULGATE · VETUS LATINA</span>
+      <h2 class="tradition-title">The Bible of the Early Church <em>Greek OT + Latin tradition</em></h2>
+      <span class="tradition-count"><b>254 docs</b><br>8.57M words</span>
+    </div>
+    <div class="tradition-body">
+      <div class="coll-list">
+        <div class="coll">
+          <div class="coll-name">LXX Morphology
+            <small>Septuagint with morphological tagging for grammatical analysis.</small>
+          </div>
+          <div class="coll-docs">5 docs</div>
+          <div class="coll-words">3.06M</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Septuagint (LXX) — Swete Edition
+            <small>H.B. Swete's edition of the Septuagint (1894), based primarily on Codex Vaticanus.</small>
+          </div>
+          <div class="coll-docs">60 docs</div>
+          <div class="coll-words">1.83M</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Septuagint (LXX)
+            <small>Greek translation of the Hebrew Old Testament — the Bible of the early church.</small>
+          </div>
+          <div class="coll-docs">61 docs</div>
+          <div class="coll-words">1.83M</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">LXX Nathan's Edition
+            <small>Nathan's edition of the Septuagint.</small>
+          </div>
+          <div class="coll-docs">56 docs</div>
+          <div class="coll-words">1.18M</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Vulgate
+            <small>Jerome's Latin translation of the Bible (4th–5th c.) — the standard Bible of the Western church for over a millennium.</small>
+          </div>
+          <div class="coll-docs">70 docs</div>
+          <div class="coll-words">670K</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Vetus Latina
+            <small>Old Latin Bible translations predating Jerome's Vulgate (2nd–3rd c.).</small>
+          </div>
+          <div class="coll-docs">1 doc</div>
+          <div class="coll-words">304</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ IV · PRE-NICENE FATHERS ═══════════ -->
+  <section class="tradition" id="patristic">
+    <div class="tradition-head" data-trad="patristic">
+      <span class="tradition-tag">IV · PRE-NICENE FATHERS</span>
+      <h2 class="tradition-title">The Witness Layer <em>before AD 325 · 30+ named voices</em></h2>
+      <span class="tradition-count"><b>424 docs</b><br>4.47M words</span>
+    </div>
+    <div class="tradition-body">
+      <div class="coll-list">
+        <div class="coll">
+          <div class="coll-name">pre-nicene (main corpus)
+            <small>Pre-Nicene church fathers (before 325 CE) — Justin Martyr, Irenaeus, Tertullian, Clement of Alexandria, Origen, Cyprian, and other voices from the first three centuries.</small>
+          </div>
+          <div class="coll-docs">391 docs</div>
+          <div class="coll-words">3.81M</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Pre-Nicene Fathers (curated)
+            <small>Curated selection of pre-Nicene homilies and treatises.</small>
+          </div>
+          <div class="coll-docs">33 docs</div>
+          <div class="coll-words">653K</div>
+        </div>
+      </div>
+
+      <div class="authors-grid">
+        <div class="authors-label">— Named Authors in the Corpus —</div>
+
+        <div class="author"><span class="author-name">Cyprian<small>of Carthage · d. 258</small></span><span class="author-num">99 · 297K</span></div>
+        <div class="author"><span class="author-name">Tertullian<small>Carthage · c. 155–220</small></span><span class="author-num">34 · 638K</span></div>
+        <div class="author"><span class="author-name">Origen of Alexandria<small>c. 184–253</small></span><span class="author-num">34 · 536K</span></div>
+        <div class="author"><span class="author-name">Clement of Rome<small>late 1st c.</small></span><span class="author-num">34 · 282K</span></div>
+        <div class="author"><span class="author-name">Clement of Alexandria<small>c. 150–215</small></span><span class="author-num">25 · 378K</span></div>
+        <div class="author"><span class="author-name">Irenaeus of Lyon<small>c. 130–202</small></span><span class="author-num">9 · 296K</span></div>
+        <div class="author"><span class="author-name">Justin Martyr<small>c. 100–165</small></span><span class="author-num">9 · 139K</span></div>
+        <div class="author"><span class="author-name">Hippolytus of Rome<small>c. 170–235</small></span><span class="author-num">12 · 244K</span></div>
+        <div class="author"><span class="author-name">Methodius of Olympus<small>d. 311</small></span><span class="author-num">21 · 100K</span></div>
+        <div class="author"><span class="author-name">Ignatius of Antioch<small>d. c. 108</small></span><span class="author-num">19 · 52K</span></div>
+        <div class="author"><span class="author-name">Shepherd of Hermas<small>2nd c. Rome</small></span><span class="author-num">28 · 86K</span></div>
+        <div class="author"><span class="author-name">Hermas (D. Samper trans.)<small>Catalan edition</small></span><span class="author-num">3 · 98K</span></div>
+        <div class="author"><span class="author-name">Arnobius of Sicca<small>d. c. 330</small></span><span class="author-num">8 · 122K</span></div>
+        <div class="author"><span class="author-name">Apostolic Constitutions<small>c. 380 compilation</small></span><span class="author-num">9 · 110K</span></div>
+        <div class="author"><span class="author-name">Aristides the Philosopher<small>2nd c. Athens</small></span><span class="author-num">9 · 47K</span></div>
+        <div class="author"><span class="author-name">Dionysius of Alexandria<small>d. c. 264</small></span><span class="author-num">10 · 44K</span></div>
+        <div class="author"><span class="author-name">Tatian the Assyrian<small>c. 120–180</small></span><span class="author-num">2 · 96K</span></div>
+        <div class="author"><span class="author-name">Novatian<small>Rome · mid-3rd c.</small></span><span class="author-num">2 · 40K</span></div>
+        <div class="author"><span class="author-name">Athenagoras of Athens<small>late 2nd c.</small></span><span class="author-num">2 · 33K</span></div>
+        <div class="author"><span class="author-name">Theophilus of Antioch<small>late 2nd c.</small></span><span class="author-num">3 · 32K</span></div>
+        <div class="author"><span class="author-name">Commodian<small>3rd c. Latin poet</small></span><span class="author-num">3 · 33K</span></div>
+        <div class="author"><span class="author-name">Victorinus of Pettau<small>d. 303/304</small></span><span class="author-num">2 · 18K</span></div>
+        <div class="author"><span class="author-name">Polycarp of Smyrna<small>d. c. 155</small></span><span class="author-num">2 · 8K</span></div>
+        <div class="author"><span class="author-name">Papias of Hierapolis<small>c. 60–130</small></span><span class="author-num">3 · 15K</span></div>
+        <div class="author"><span class="author-name">Julius Africanus<small>c. 160–240</small></span><span class="author-num">4 · 14K</span></div>
+        <div class="author"><span class="author-name">Didache<small>late 1st / early 2nd c.</small></span><span class="author-num">1 · 7K</span></div>
+        <div class="author"><span class="author-name">Epistle of Barnabas<small>c. 70–132</small></span><span class="author-num">1 · 14K</span></div>
+        <div class="author"><span class="author-name">Epistle to Diognetus<small>2nd c. apologetic</small></span><span class="author-num">1 · 5K</span></div>
+        <div class="author"><span class="author-name">Caius Presbyter of Rome<small>late 2nd / early 3rd c.</small></span><span class="author-num">1 · 3K</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ V · PARABIBLICAL ═══════════ -->
+  <section class="tradition" id="parabiblical">
+    <div class="tradition-head" data-trad="parabiblical">
+      <span class="tradition-tag">V · PARABIBLICAL · THE AUTHORS' FULL LIBRARY</span>
+      <h2 class="tradition-title">What the NT Authors Read <em>preterocanonical scripture</em></h2>
+      <span class="tradition-count"><b>89 docs</b><br>533K words</span>
+    </div>
+    <div class="tradition-body">
+      <div class="coll-list">
+        <div class="coll">
+          <div class="coll-name">pseudepigrapha (primary)
+            <small>Preterocanonical texts — patriarchal testaments, 1 Enoch, Jubilees, and related writings received as authoritative scripture before any canonical list existed.</small>
+          </div>
+          <div class="coll-docs">87 docs</div>
+          <div class="coll-words">461K</div>
+        </div>
+        <div class="coll">
+          <div class="coll-name">Pseudepigrapha (supplementary)
+            <small>Additional preterocanonical materials and cross-references.</small>
+          </div>
+          <div class="coll-docs">2 docs</div>
+          <div class="coll-words">72K</div>
+        </div>
+      </div>
+
+      <div class="works-grid">
+        <div class="works-label">— Patriarchal Testaments (T12P) — complete in Greek + Catalan + English —</div>
+        <div class="work">Testament of Reuben<small>Ruben · Ruben</small></div>
+        <div class="work">Testament of Simeon<small>Simeó</small></div>
+        <div class="work">Testament of Levi<small>Leví · Aramaic Levi Document</small></div>
+        <div class="work">Testament of Judah<small>Judà</small></div>
+        <div class="work">Testament of Issachar<small>Issacar</small></div>
+        <div class="work">Testament of Zebulun<small>Zabuló</small></div>
+        <div class="work">Testament of Dan<small>Dan</small></div>
+        <div class="work">Testament of Naphtali<small>Neftalí · incl. 4Q215</small></div>
+        <div class="work">Testament of Gad<small>Gad</small></div>
+        <div class="work">Testament of Asher<small>Aser</small></div>
+        <div class="work">Testament of Joseph<small>Josep</small></div>
+        <div class="work">Testament of Benjamin<small>Benjamí</small></div>
+        <div class="work">Testament of Kohath<small>Qahat · 4Q542</small></div>
+        <div class="work">Visions of Amram<small>4Q543–549</small></div>
+      </div>
+
+      <div class="works-grid">
+        <div class="works-label">— Enochic Literature —</div>
+        <div class="work">1 Enoch (R.H. Charles trans.)<small>Book of the Watchers &amp; more</small></div>
+        <div class="work">1 Enoch — Ge'ez (Ethiopic)<small>primary textual witness</small></div>
+        <div class="work">1 Enoch — Greek Text<small>Codex Panopolitanus &amp; fragments</small></div>
+        <div class="work">Book of Giants<small>Qumran fragments + Manichaean</small></div>
+        <div class="work">Genesis Apocryphon (1QapGen)<small>Aramaic · Cave 1</small></div>
+        <div class="work">Apocryphon of Genesis — Lamech<small>Lemec</small></div>
+        <div class="work">Assumption of Moses<small>Testament of Moses</small></div>
+      </div>
+
+      <div class="works-grid">
+        <div class="works-label">— Wisdom &amp; Psalms —</div>
+        <div class="work">Wisdom of Solomon<small>Greek · 1st c. BCE Alexandria</small></div>
+        <div class="work">Sirach (Ecclesiasticus)<small>Ben Sira · c. 180 BCE</small></div>
+        <div class="work">Psalms of Solomon<small>Greek · 1st c. BCE Jerusalem</small></div>
+        <div class="work">Odes of Solomon<small>early Syriac · 1st–2nd c.</small></div>
+        <div class="work">Words of Gad the Seer<small>Bar-Ilan + Substack editions</small></div>
+      </div>
+
+      <div class="works-grid">
+        <div class="works-label">— Apocalyptic &amp; Baruchic —</div>
+        <div class="work">4 Ezra (2 Esdras)<small>late 1st c. CE</small></div>
+        <div class="work">2 Baruch<small>Syriac Apocalypse of Baruch</small></div>
+        <div class="work">3 Baruch<small>Greek Apocalypse of Baruch</small></div>
+        <div class="work">4 Baruch<small>Paraleipomena of Jeremiah</small></div>
+        <div class="work">Apocalypse of Abraham<small>Slavonic · 1st–2nd c.</small></div>
+        <div class="work">Ascension/Martyrdom of Isaiah<small>Ge'ez · composite</small></div>
+        <div class="work">Ladder of Jacob<small>Slavonic</small></div>
+        <div class="work">Lives of the Prophets<small>Greek · 1st c. CE</small></div>
+      </div>
+
+      <div class="works-grid">
+        <div class="works-label">— Testaments beyond T12P &amp; Other —</div>
+        <div class="work">Testament of Abraham<small>Recensions A &amp; B</small></div>
+        <div class="work">Testament of Job<small>Greek · 1st c. BCE/CE</small></div>
+        <div class="work">Testament of Solomon<small>demonology · 1st–3rd c.</small></div>
+        <div class="work">Vita Adae et Evae<small>Life of Adam and Eve</small></div>
+        <div class="work">Joseph and Asenath<small>Greek romance · 1st c.</small></div>
+        <div class="work">Book of Jubilees<small>50 chapters · Ge'ez complete</small></div>
+        <div class="work">Book of Gad the Seer<small>1 Chr 29:29 reference</small></div>
+        <div class="work">The Lost Letters of the Patriarchs<small>T12P companion material</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ VI · QUMRAN ═══════════ -->
+  <section class="tradition" id="qumran">
+    <div class="tradition-head" data-trad="qumran">
+      <span class="tradition-tag">VI · QUMRAN · DEAD SEA SCROLLS</span>
+      <h2 class="tradition-title">The Zadokite Library <em>non-biblical · Hebrew &amp; Aramaic</em></h2>
+      <span class="tradition-count"><b>34 docs</b><br>87K words</span>
+    </div>
+    <div class="tradition-body">
+      <div class="coll-list">
+        <div class="coll">
+          <div class="coll-name">qumran
+            <small>Dead Sea Scrolls — non-biblical texts from the Zadokite settlement at Qumran. Transcription: Martin Abegg. Commentary: TANhub original summaries.</small>
+          </div>
+          <div class="coll-docs">34 docs</div>
+          <div class="coll-words">87K</div>
+        </div>
+      </div>
+
+      <div class="works-grid">
+        <div class="works-label">— Community Rules &amp; Legal Texts —</div>
+        <div class="work">Community Rule (Serekh HaYahad)<small>1QS · Zadokite charter</small></div>
+        <div class="work">Damascus Document<small>CD · covenant community rule</small></div>
+        <div class="work">Rule of the Congregation<small>1QSa · eschatological assembly</small></div>
+        <div class="work">Rule of Blessings<small>1QSb</small></div>
+        <div class="work">Temple Scroll<small>11Q19 · legal/cultic</small></div>
+      </div>
+
+      <div class="works-grid">
+        <div class="works-label">— War &amp; Eschatology —</div>
+        <div class="work">War Scroll (Milhamah)<small>1QM · final war of light vs darkness</small></div>
+        <div class="work">War Scroll Recension<small>4QMa · shorter parallel</small></div>
+        <div class="work">Sefer HaMilhamah<small>War Rule · 4Q285 etc.</small></div>
+        <div class="work">Florilegium (Eschatological Midrash)<small>4QFlor · messianic exegesis</small></div>
+        <div class="work">Messianic Apocalypse<small>4Q521</small></div>
+        <div class="work">Son of God Text<small>Aramaic Apocalypse · 4Q246</small></div>
+      </div>
+
+      <div class="works-grid">
+        <div class="works-label">— Hymns, Liturgy, Commentary —</div>
+        <div class="work">Thanksgiving Hymns (Hodayot)<small>1QH · first-person prayers</small></div>
+        <div class="work">Songs of the Sabbath Sacrifice<small>Shirot Olat HaShabbat · 4Q400–407</small></div>
+        <div class="work">Melchizedek Scroll<small>11Q13 · Jubilee/atonement midrash</small></div>
+        <div class="work">Beatitudes (4QBeat)<small>wisdom-beatitudinal text</small></div>
+        <div class="work">Commentary on Genesis A<small>4Q252 · pesher</small></div>
+        <div class="work">Testimonia<small>4Q175 · messianic proof-texts</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ VIII · VERNACULAR REFERENCE BIBLES ═══════════ -->
+  <section class="tradition" id="vernacular">
+    <div class="tradition-head" data-trad="vernacular">
+      <span class="tradition-tag">VIII · VERNACULAR REFERENCE BIBLES</span>
+      <h2 class="tradition-title">Modern Target-Language Bibles <em>reception-language working editions</em></h2>
+      <span class="tradition-count"><b>26 docs</b><br>582K words</span>
+    </div>
+    <div class="tradition-body">
+      <div class="coll-list">
+        <div class="coll">
+          <div class="coll-name">Bíblia Evangèlica Catalana (BEC) — partial
+            <small>Modern Catalan Protestant translation in USX 3.0. Reception-language reference for producing Catalan output (Publius articles, Substack drafts, study handouts) and for cross-checks against the source-language tiers. Currently loaded: Pentateuch (GEN EXO LEV NUM DEU), Joshua, Judges, Ruth, 1–2 Samuel, 1–2 Kings, 1–2 Chronicles, Ezra, Nehemiah, Esther, Job, Psalms, Isaiah, Jeremiah, and all four Gospels + Acts.</small>
+          </div>
+          <div class="coll-docs">26 docs</div>
+          <div class="coll-words">582K</div>
+        </div>
+      </div>
+
+      <div class="authors-grid">
+        <div class="authors-label">— Books loaded · BEC · 26 / 66 —</div>
+
+        <div class="author"><span class="author-name">Gènesi<small>GEN · 50 ch.</small></span><span class="author-num">36K</span></div>
+        <div class="author"><span class="author-name">Èxode<small>EXO · 40 ch.</small></span><span class="author-num">30K</span></div>
+        <div class="author"><span class="author-name">Levític<small>LEV · 27 ch.</small></span><span class="author-num">21K</span></div>
+        <div class="author"><span class="author-name">Nombres<small>NUM · 36 ch.</small></span><span class="author-num">29K</span></div>
+        <div class="author"><span class="author-name">Deuteronomi<small>DEU · 34 ch.</small></span><span class="author-num">26K</span></div>
+        <div class="author"><span class="author-name">Josuè<small>JOS · 24 ch.</small></span><span class="author-num">17K</span></div>
+        <div class="author"><span class="author-name">Jutges<small>JDG · 21 ch.</small></span><span class="author-num">18K</span></div>
+        <div class="author"><span class="author-name">Rut<small>RUT · 4 ch.</small></span><span class="author-num">2K</span></div>
+        <div class="author"><span class="author-name">1 Samuel<small>1SA · 31 ch.</small></span><span class="author-num">23K</span></div>
+        <div class="author"><span class="author-name">2 Samuel<small>2SA · 24 ch.</small></span><span class="author-num">19K</span></div>
+        <div class="author"><span class="author-name">1 Reis<small>1KI · 22 ch.</small></span><span class="author-num">23K</span></div>
+        <div class="author"><span class="author-name">2 Reis<small>2KI · 25 ch.</small></span><span class="author-num">22K</span></div>
+        <div class="author"><span class="author-name">1 Cròniques<small>1CH · 29 ch.</small></span><span class="author-num">19K</span></div>
+        <div class="author"><span class="author-name">2 Cròniques<small>2CH · 36 ch.</small></span><span class="author-num">25K</span></div>
+        <div class="author"><span class="author-name">Esdres<small>EZR · 10 ch.</small></span><span class="author-num">7K</span></div>
+        <div class="author"><span class="author-name">Nehemies<small>NEH · 13 ch.</small></span><span class="author-num">10K</span></div>
+        <div class="author"><span class="author-name">Ester<small>EST · 10 ch.</small></span><span class="author-num">6K</span></div>
+        <div class="author"><span class="author-name">Job<small>JOB · 42 ch.</small></span><span class="author-num">17K</span></div>
+        <div class="author"><span class="author-name">Salms<small>PSA · 150 ch.</small></span><span class="author-num">37K</span></div>
+        <div class="author"><span class="author-name">Isaïes<small>ISA · 66 ch.</small></span><span class="author-num">34K</span></div>
+        <div class="author"><span class="author-name">Jeremies<small>JER · 52 ch.</small></span><span class="author-num">39K</span></div>
+        <div class="author"><span class="author-name">Mateu<small>MAT · 28 ch.</small></span><span class="author-num">22K</span></div>
+        <div class="author"><span class="author-name">Marc<small>MRK · 16 ch.</small></span><span class="author-num">14K</span></div>
+        <div class="author"><span class="author-name">Lluc<small>LUK · 24 ch.</small></span><span class="author-num">24K</span></div>
+        <div class="author"><span class="author-name">Joan<small>JHN · 21 ch.</small></span><span class="author-num">18K</span></div>
+        <div class="author"><span class="author-name">Fets dels Apòstols<small>ACT · 28 ch.</small></span><span class="author-num">23K</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ VII · LANGUAGES ═══════════ -->
+  <section class="lang-banner" id="languages">
+    <div class="lang-banner-head">VII · SOURCE LANGUAGES</div>
+    <h2>The scripts the library reads in native form</h2>
+    <div class="lang-row">
+      <span class="lang-chip"><span class="script">עִבְרִית</span><small>Biblical Hebrew</small></span>
+      <span class="lang-chip"><span class="script">ארמית</span><small>Aramaic</small></span>
+      <span class="lang-chip"><span class="script">Ἑλληνική</span><small>Koine Greek</small></span>
+      <span class="lang-chip"><span class="script">Latina</span><small>Ecclesiastical Latin</small></span>
+      <span class="lang-chip"><span class="script">ܣܘܪܝܝܐ</span><small>Syriac</small></span>
+      <span class="lang-chip"><span class="script">ግዕዝ</span><small>Ge'ez / Ethiopic</small></span>
+      <span class="lang-chip"><span class="script">Slověnĭskŭ</span><small>Old Church Slavonic</small></span>
+      <span class="lang-chip"><span class="script">English</span><small>target language</small></span>
+      <span class="lang-chip"><span class="script">Català</span><small>target language</small></span>
+      <span class="lang-chip"><span class="script">Castellano</span><small>target language</small></span>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <span>TANHUB · CORPUS API · v1.1.0 · COMPLETE HOLDINGS</span>
+    <span class="amber">❦</span>
+    <span>ACCENT NETWORK · MMXXVI</span>
+  </footer>
+
+</div>
+</body>
+</html>

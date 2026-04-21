@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WorldMission.Media · Library</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Roboto Slab for serif display — used across doc covers, author names, modes band */
+  @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@200;300;400;500;600&display=swap');
+</style>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="library.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="data.js?v=2"></script>
+<script src="data-v2.js"></script>
+</head>
+<body class="theme-tan">
+<template id="__bundler_thumbnail" data-bg-color="#F0F2F2">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#F0F2F2"/>
+    <rect x="0" y="0" width="280" height="800" fill="#061F27"/>
+    <rect x="40" y="60" width="54" height="54" rx="10" fill="#3DCADC"/>
+    <text x="67" y="100" text-anchor="middle" font-family="Georgia, serif" font-weight="800" font-size="26" fill="#061F27">WM</text>
+    <rect x="340" y="80" width="360" height="48" rx="4" fill="#061F27" opacity=".82"/>
+    <rect x="340" y="150" width="720" height="14" rx="2" fill="#061F27" opacity=".28"/>
+    <rect x="340" y="178" width="540" height="14" rx="2" fill="#061F27" opacity=".22"/>
+    <g transform="translate(340,260)">
+      <rect x="0"   y="0" width="180" height="220" rx="4" fill="#b8443a"/>
+      <rect x="200" y="0" width="180" height="220" rx="4" fill="#8b6d9e"/>
+      <rect x="400" y="0" width="180" height="220" rx="4" fill="#5b7aa8"/>
+      <rect x="600" y="0" width="180" height="220" rx="4" fill="#7a9579"/>
+      <text x="90"  y="135" text-anchor="middle" font-family="Georgia, serif" font-weight="300" font-size="72" fill="rgba(255,255,255,.28)">I</text>
+      <text x="290" y="135" text-anchor="middle" font-family="Georgia, serif" font-weight="300" font-size="72" fill="rgba(255,255,255,.28)">&#1492;</text>
+      <text x="490" y="135" text-anchor="middle" font-family="Georgia, serif" font-weight="300" font-size="72" fill="rgba(255,255,255,.28)">&#929;</text>
+      <text x="690" y="135" text-anchor="middle" font-family="Georgia, serif" font-weight="300" font-size="72" fill="rgba(255,255,255,.28)">&#1488;</text>
+    </g>
+    <rect x="340" y="530" width="720" height="2" fill="#061F27" opacity=".16"/>
+    <text x="340" y="590" font-family="Georgia, serif" font-weight="300" font-size="58" fill="#061F27">The <tspan fill="#26828F" font-style="italic">Library</tspan></text>
+    <text x="340" y="630" font-family="system-ui, sans-serif" font-size="18" fill="#061F27" opacity=".55">WorldMission.Media · 1,070 documents across seven traditions</text>
+  </svg>
+</template>
+<div id="root"></div>
+
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="Sidebar.jsx"></script>
+<script type="text/babel" src="DocCard.jsx"></script>
+<script type="text/babel" src="ReaderDrawer.jsx"></script>
+<script type="text/babel" src="AuthorsView.jsx"></script>
+<script type="text/babel" src="LibraryMain.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "theme": "tan"
+}/*EDITMODE-END*/;
+
+function App() {
+  const [active, setActive] = React.useState('library-all');
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [tweaksOn, setTweaksOn] = React.useState(false);
+  const [theme, setTheme] = React.useState(TWEAK_DEFAULTS.theme || 'tan');
+
+  React.useEffect(()=>{
+    document.body.className = 'theme-'+theme;
+  },[theme]);
+
+  React.useEffect(()=>{
+    const h = (e) => {
+      const d = e.data || {};
+      if (d.type === '__activate_edit_mode') setTweaksOn(true);
+      else if (d.type === '__deactivate_edit_mode') setTweaksOn(false);
+    };
+    window.addEventListener('message', h);
+    window.parent.postMessage({ type:'__edit_mode_available' }, '*');
+    return ()=> window.removeEventListener('message', h);
+  },[]);
+
+  const setThemeAndPersist = (t) => {
+    setTheme(t);
+    window.parent.postMessage({ type:'__edit_mode_set_keys', edits:{ theme: t } }, '*');
+  };
+
+  return (
+    <div className="app">
+      <WmmSidebar active={active} onNav={setActive}/>
+      <LibraryMain onOpenDoc={()=>setDrawerOpen(true)}/>
+      <ReaderDrawer open={drawerOpen} onClose={()=>setDrawerOpen(false)}/>
+
+      <div className={'wmm-tweaks '+(tweaksOn?'on':'')}>
+        <h5>Theme</h5>
+        <div className="theme-row">
+          {[
+            {k:'tan',    label:'TANhub',   top:'#fff',     body:'#F0F2F2', accent:'#3DCADC'},
+            {k:'paper',  label:'Paper',    top:'#fbf7ee',  body:'#f6f1e8', accent:'#b8862e'},
+            {k:'scholar',label:'Scholarly',top:'#141820',  body:'#0f1217', accent:'#d4a24c'}
+          ].map(o => (
+            <div key={o.k} className={'theme-opt '+(theme===o.k?'on':'')} onClick={()=>setThemeAndPersist(o.k)}>
+              <div className="theme-swatch">
+                <div style={{background:o.top}}/>
+                <div style={{background:o.body, position:'relative'}}>
+                  <div style={{position:'absolute',left:6,top:6,width:20,height:3,background:o.accent,borderRadius:2}}/>
+                  <div style={{position:'absolute',left:6,top:12,width:28,height:2,background:'rgba(128,128,128,.35)',borderRadius:2}}/>
+                  <div style={{position:'absolute',left:6,top:17,width:24,height:2,background:'rgba(128,128,128,.3)',borderRadius:2}}/>
+                </div>
+              </div>
+              <div className="theme-label">{o.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

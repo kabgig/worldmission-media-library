@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WorldMission.Media · Library</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="study.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="data.js?v=2"></script>
+<script src="data-v2.js"></script>
+<script src="analyticalStudies.js"></script>
+<template id="__bundler_thumbnail" data-bg-color="#F0F2F2">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#F0F2F2"/>
+    <!-- stacked books silhouette -->
+    <g transform="translate(350 200)">
+      <rect x="0"   y="0"   width="500" height="80"  rx="4" fill="#0f2a3a"/>
+      <rect x="30"  y="95"  width="440" height="80"  rx="4" fill="#3DCADC"/>
+      <rect x="60"  y="190" width="380" height="80"  rx="4" fill="#b8862e"/>
+      <rect x="20"  y="285" width="460" height="80"  rx="4" fill="#0f2a3a"/>
+      <!-- bookmark ribbons -->
+      <rect x="420" y="0"   width="22"  height="110" fill="#3DCADC"/>
+      <rect x="380" y="95"  width="22"  height="110" fill="#b8862e"/>
+    </g>
+    <text x="600" y="640" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="44" fill="#0f2a3a">WorldMission.Media</text>
+    <text x="600" y="690" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#6b7880" letter-spacing="8">LIBRARY</text>
+  </svg>
+</template>
+</head>
+<body class="theme-tan">
+<div id="root"></div>
+
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="Sidebar.jsx"></script>
+<script type="text/babel" src="DocCard.jsx"></script>
+<script type="text/babel" src="StudyView.jsx"></script>
+<script type="text/babel" src="ReaderDrawer.jsx"></script>
+<script type="text/babel" src="AuthorsView.jsx"></script>
+<script type="text/babel" src="LibraryMain.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "theme": "tan"
+}/*EDITMODE-END*/;
+
+function App() {
+  const [active, setActive] = React.useState('library-all');
+  const [drawerOpen, setDrawerOpen] = React.useState(false);
+  const [openStudyId, setOpenStudyId] = React.useState(null);
+  const [tweaksOn, setTweaksOn] = React.useState(false);
+  const [theme, setTheme] = React.useState(TWEAK_DEFAULTS.theme || 'tan');
+
+  React.useEffect(()=>{
+    document.body.className = 'theme-'+theme;
+  },[theme]);
+
+  React.useEffect(()=>{
+    const h = (e) => {
+      const d = e.data || {};
+      if (d.type === '__activate_edit_mode') setTweaksOn(true);
+      else if (d.type === '__deactivate_edit_mode') setTweaksOn(false);
+    };
+    window.addEventListener('message', h);
+    window.parent.postMessage({ type:'__edit_mode_available' }, '*');
+    return ()=> window.removeEventListener('message', h);
+  },[]);
+
+  const setThemeAndPersist = (t) => {
+    setTheme(t);
+    window.parent.postMessage({ type:'__edit_mode_set_keys', edits:{ theme: t } }, '*');
+  };
+
+  return (
+    <div className="app">
+      <WmmSidebar active={active} onNav={setActive}/>
+      <LibraryMain
+        onOpenDoc={()=>{ setOpenStudyId(null); setDrawerOpen(true); }}
+        onOpenStudy={(id)=>{ setOpenStudyId(id); setDrawerOpen(true); }}
+      />
+      <ReaderDrawer open={drawerOpen} onClose={()=>setDrawerOpen(false)} openStudyId={openStudyId}/>
+
+      <div className={'wmm-tweaks '+(tweaksOn?'on':'')}>
+        <h5>Theme</h5>
+        <div className="theme-row">
+          {[
+            {k:'tan',    label:'TANhub',   top:'#fff',     body:'#F0F2F2', accent:'#3DCADC'},
+            {k:'paper',  label:'Paper',    top:'#fbf7ee',  body:'#f6f1e8', accent:'#b8862e'},
+            {k:'scholar',label:'Scholarly',top:'#141820',  body:'#0f1217', accent:'#d4a24c'}
+          ].map(o => (
+            <div key={o.k} className={'theme-opt '+(theme===o.k?'on':'')} onClick={()=>setThemeAndPersist(o.k)}>
+              <div className="theme-swatch">
+                <div style={{background:o.top}}/>
+                <div style={{background:o.body, position:'relative'}}>
+                  <div style={{position:'absolute',left:6,top:6,width:20,height:3,background:o.accent,borderRadius:2}}/>
+                  <div style={{position:'absolute',left:6,top:12,width:28,height:2,background:'rgba(128,128,128,.35)',borderRadius:2}}/>
+                  <div style={{position:'absolute',left:6,top:17,width:24,height:2,background:'rgba(128,128,128,.3)',borderRadius:2}}/>
+                </div>
+              </div>
+              <div className="theme-label">{o.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

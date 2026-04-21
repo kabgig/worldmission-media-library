@@ -1,0 +1,411 @@
+/* WorldMission.Media · Feature Deck
+   ────────────────────────────────────────────────────────────
+   Editorial palette locked to the Library v3 look:
+     tan canvas  (--tan)          #F0E6D2
+     off-white   (--paper)        #F8F4EA
+     deep teal   (--teal-900)     #062A30
+     mid teal    (--teal-600)     #0a3f48
+     cyan accent (--cyan)         #3DCADC
+     warm accent (--coral)        #E28A56
+     ink         (--ink)          #0b1a1d
+     meta        (--meta)         #6c7a80
+   Type:
+     Display  — "EB Garamond" (editorial serif)
+     Hand     — "Caveat" (for running pencil notes — used sparingly)
+     UI       — "Inter" / system
+     Mono     — "JetBrains Mono" for codes/stats
+   ─────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;600&display=swap');
+
+:root {
+  --tan:       #F0E6D2;
+  --tan-2:     #E6D9BE;
+  --paper:     #F8F4EA;
+  --paper-2:   #FBF8F1;
+  --teal-950:  #042026;
+  --teal-900:  #062A30;
+  --teal-700:  #0a3f48;
+  --teal-600:  #0d555f;
+  --teal-400:  #2a8593;
+  --cyan:      #3DCADC;
+  --cyan-soft: #bfe2e8;
+  --coral:     #E28A56;
+  --ink:       #0b1a1d;
+  --meta:      #6c7a80;
+  --hairline:  #d9dfe1;
+  --rule:      #1a3d43;
+  --hl:        #f5d682;   /* highlighter */
+}
+
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body { background:#000; }
+
+deck-stage > section {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* common chrome ─────────────────────────────────────────── */
+
+.slide-frame {
+  position:absolute; inset:0;
+  padding: 96px 128px;
+  display:flex; flex-direction:column;
+}
+
+.slide-eyebrow {
+  font-family: 'Inter'; font-size: 14px; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--teal-700);
+}
+.slide-eyebrow .dot {
+  display:inline-block; width:8px; height:8px; border-radius:50%;
+  background: var(--coral); margin-right: 10px;
+  vertical-align: 2px;
+}
+
+.slide-title {
+  font-family: 'EB Garamond', serif;
+  font-weight: 500;
+  font-size: 96px;
+  line-height: 0.98;
+  color: var(--teal-900);
+  margin: 20px 0 0 0;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.slide-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--teal-700);
+}
+
+.slide-sub {
+  font-family: 'EB Garamond', serif;
+  font-size: 32px;
+  line-height: 1.4;
+  color: var(--teal-700);
+  max-width: 1280px;
+  margin-top: 24px;
+  font-weight: 400;
+  text-wrap: pretty;
+}
+
+.slide-foot {
+  position:absolute; bottom:40px; left:128px; right:128px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-family:'Inter'; font-size:14px; color: var(--meta);
+  letter-spacing: 0.04em;
+}
+.slide-foot .mark {
+  display:flex; align-items:center; gap:10px;
+  color: var(--teal-900); font-weight: 600; letter-spacing:0.06em;
+}
+.slide-foot .mark::before {
+  content:''; width:14px; height:14px; border-radius:50%;
+  background: var(--teal-900);
+  box-shadow: inset 0 0 0 2px var(--paper);
+}
+.slide-foot .page {
+  font-variant-numeric: tabular-nums;
+}
+
+/* top rule line on narrative slides */
+.top-rule {
+  position:absolute; left:128px; right:128px; top:64px;
+  height:1px; background: var(--rule); opacity: 0.2;
+}
+
+/* ── Variant: dark teal section dividers ───────────────── */
+section.dark .slide-bg { background: var(--teal-900); }
+section.dark .slide-frame * { color: var(--paper); }
+section.dark .slide-eyebrow { color: var(--cyan); }
+section.dark .slide-title { color: var(--paper); }
+section.dark .slide-title em { color: var(--cyan-soft); }
+section.dark .slide-sub { color: #b9cacd; }
+section.dark .slide-foot, section.dark .slide-foot .page { color: #7a9096; }
+section.dark .slide-foot .mark { color: var(--paper); }
+section.dark .slide-foot .mark::before { background: var(--cyan); box-shadow: inset 0 0 0 2px var(--teal-900); }
+section.dark .top-rule { background: var(--cyan); opacity: 0.3; }
+
+section.dark {
+  background: var(--teal-900) !important;
+  color: var(--paper);
+}
+
+/* ── Tan variant ─────────────────────────────────────── */
+section.tan { background: var(--tan) !important; }
+
+/* stat ──────────────────────────────────────────── */
+.stat-row {
+  display:flex; gap: 96px;
+  margin-top: 80px;
+}
+.stat { display:flex; flex-direction:column; }
+.stat .num {
+  font-family: 'EB Garamond', serif;
+  font-size: 140px; line-height:0.9;
+  color: var(--teal-900); font-weight:500;
+  letter-spacing:-0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat .num em { color: var(--coral); font-style: normal; }
+.stat .lbl {
+  margin-top: 18px;
+  font-family: 'Inter'; font-size: 16px; font-weight:600;
+  color: var(--teal-700);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.stat .sub {
+  margin-top: 8px;
+  font-family:'EB Garamond', serif; font-style: italic;
+  font-size: 22px; color: var(--meta);
+}
+section.dark .stat .num { color: var(--paper); }
+section.dark .stat .lbl { color: var(--cyan); }
+section.dark .stat .sub { color: #9fb3b7; }
+
+/* Placeholder tag — for flagged stats */
+.ph {
+  display:inline-block;
+  font-family:'JetBrains Mono'; font-size: 11px;
+  background: var(--hl); color: #5a3a00;
+  padding: 2px 6px; border-radius: 3px;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  margin-left: 8px;
+}
+
+/* ── Coverage mosaic (decorative, drawn in CSS grid) ── */
+.mosaic-card {
+  background: var(--paper-2);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 1px 0 rgba(6,42,48,0.04), 0 16px 40px rgba(6,42,48,0.06);
+  position: relative;
+}
+.mosaic-grid {
+  display:grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 4px;
+}
+.mosaic-grid span {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--hairline);
+}
+.mosaic-grid span.c { background: var(--cyan-soft); }
+.mosaic-grid span.b { background: var(--teal-400); }
+.mosaic-grid span.d { background: var(--teal-900); }
+
+/* ── Modes grid ─────────────────────────────────────── */
+.modes-grid {
+  display:grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  margin-top: 56px;
+}
+.mode-card {
+  background: var(--paper-2);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 36px 40px;
+  position: relative;
+}
+.mode-card .mc-letter {
+  position:absolute; top: 28px; right: 36px;
+  font-family:'EB Garamond', serif;
+  font-size: 80px; font-weight: 500; color: var(--hairline);
+  line-height: 1;
+}
+.mode-card .mc-kind {
+  font-family:'Inter'; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--meta);
+}
+.mode-card .mc-title {
+  font-family:'EB Garamond', serif;
+  font-size: 40px; color: var(--teal-900);
+  margin-top: 4px; line-height: 1.05;
+}
+.mode-card .mc-body {
+  font-family:'EB Garamond', serif;
+  font-size: 20px; line-height: 1.45;
+  color: var(--teal-700);
+  margin-top: 14px;
+}
+.mode-card .mc-meta {
+  margin-top: 20px;
+  font-family:'Inter'; font-size: 12px; letter-spacing:0.12em;
+  text-transform: uppercase; color: var(--meta); font-weight: 600;
+}
+
+/* ── Seal row (agency seals) ─────────────────────── */
+.seal-row {
+  display:flex; gap: 14px; flex-wrap: wrap; margin-top: 36px;
+}
+.seal {
+  display:inline-flex; align-items:center; gap: 10px;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--paper-2);
+  border: 1px solid var(--hairline);
+  font-family:'Inter'; font-size: 14px; font-weight: 600; color: var(--teal-900);
+}
+.seal .mono {
+  font-family:'JetBrains Mono'; font-size: 11px; font-weight:700;
+  color: var(--teal-900); background: var(--cyan-soft);
+  padding: 3px 6px; border-radius: 4px;
+  letter-spacing: 0.06em;
+}
+
+/* ── Pericope sample card (for reader drawer slide) ─ */
+.pericope-card {
+  background:#fff; border: 1px solid var(--hairline);
+  border-radius: 12px; padding: 40px 48px;
+  box-shadow: 0 2px 0 rgba(6,42,48,0.03), 0 24px 60px rgba(6,42,48,0.08);
+  font-family:'EB Garamond', serif;
+}
+.pericope-card .pc-label {
+  font-family:'Inter'; font-size: 12px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--coral);
+}
+.pericope-card .pc-ref {
+  font-family: 'EB Garamond', serif;
+  font-size: 46px; color: var(--teal-900);
+  margin-top: 2px; font-weight: 500;
+}
+.pericope-card .pc-meta {
+  font-family:'Inter'; font-size: 13px; color: var(--meta);
+  letter-spacing:0.06em; margin-top: 8px;
+  padding-bottom: 18px; border-bottom: 1px solid var(--hairline);
+}
+.pericope-card .pc-verse {
+  font-size: 22px; line-height: 1.55; color: var(--teal-900);
+  margin-top: 14px; text-indent: -24px; padding-left: 24px;
+}
+.pericope-card .pc-verse .vn {
+  font-family:'Inter'; font-size: 11px; font-weight: 700; color: var(--coral);
+  margin-right: 10px; letter-spacing:0.04em; vertical-align: 6px;
+}
+
+/* Greek text block */
+.greek-block {
+  font-family:'EB Garamond', serif;
+  font-size: 22px; line-height: 1.6; color: var(--teal-900);
+}
+.greek-block .gk { font-weight: 600; }
+.greek-block .gloss {
+  display:block; font-family:'Inter'; font-size: 11px;
+  color: var(--meta); letter-spacing:0.06em; text-transform: uppercase;
+  margin-top:2px;
+}
+
+/* ── Footnote scrap, annotated mode ─── */
+.fn-card {
+  background: var(--tan);
+  border-left: 3px solid var(--coral);
+  padding: 14px 18px;
+  font-family:'EB Garamond', serif; font-size: 18px; line-height: 1.4;
+  color: var(--teal-900);
+  border-radius: 0 8px 8px 0;
+}
+.fn-card .fn-label {
+  display:block; font-family:'Inter'; font-size: 10px; font-weight: 700;
+  letter-spacing:0.16em; text-transform: uppercase; color: var(--coral);
+  margin-bottom: 4px;
+}
+
+/* ── Pencil annotation (Caveat) ─── */
+.pencil {
+  font-family:'Caveat', cursive;
+  color: var(--coral);
+  font-size: 36px; line-height: 1; font-weight: 600;
+  transform: rotate(-3deg); display:inline-block;
+}
+.pencil-arrow {
+  font-family:'Caveat', cursive; color: var(--coral);
+  font-size: 48px; line-height:1;
+}
+
+/* ── Biblica strip ── */
+.bib-band {
+  background: #eaf4f6;
+  border: 1px solid var(--cyan-soft);
+  border-radius: 10px;
+  padding: 20px 28px;
+  display:flex; align-items:center; gap: 16px;
+  font-family:'Inter'; font-size: 14px; color: var(--teal-900);
+}
+.bib-band .bd-dot {
+  width:10px; height:10px; border-radius:50%;
+  background: var(--cyan);
+}
+
+/* ── Credit chip / wallet ── */
+.wallet-chip {
+  display:inline-flex; align-items:center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px;
+  background: var(--teal-900); color: var(--paper);
+  font-family:'Inter'; font-weight: 600; font-size: 14px;
+  letter-spacing: 0.03em;
+}
+.wallet-chip .diamond {
+  width: 10px; height: 10px; background: var(--cyan);
+  transform: rotate(45deg); display:inline-block;
+}
+
+/* ── Big pullquote variant ── */
+.pull {
+  font-family:'EB Garamond', serif;
+  font-style: italic; font-weight: 400;
+  font-size: 64px; line-height: 1.15;
+  color: var(--teal-900);
+  max-width: 1400px;
+  text-wrap: pretty;
+}
+.pull::before {
+  content: '“'; color: var(--coral); font-size: 120px;
+  vertical-align: -18px; margin-right: 6px; line-height: 0;
+}
+
+/* divider */
+.hr-dot { text-align:center; color: var(--meta); letter-spacing: 0.4em; margin: 32px 0; }
+
+/* ── Phrase pills used in collection slide ── */
+.coll-pills {
+  display:flex; flex-wrap: wrap; gap: 12px; margin-top: 40px;
+}
+.coll-pill {
+  padding: 14px 22px; border-radius: 999px;
+  border: 1px solid var(--teal-700);
+  font-family:'Inter'; font-size: 18px; font-weight: 500; color: var(--teal-900);
+  background: var(--paper);
+}
+.coll-pill.solid {
+  background: var(--teal-900); color: var(--paper);
+  border-color: var(--teal-900);
+}
+.coll-pill.coral {
+  background: var(--coral); color: #fff; border-color: var(--coral);
+}
+
+/* Two-column narrative slide */
+.two-col {
+  display:grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  margin-top: 60px; align-items: start;
+}
+
+/* boxed callout in dark section */
+.dark-callout {
+  border:1px solid rgba(61,202,220,0.3);
+  padding: 32px 36px;
+  border-radius: 8px;
+  font-family:'EB Garamond', serif;
+  font-size: 26px; line-height: 1.45; color: var(--paper);
+  max-width: 900px; margin-top: 56px;
+}
+.dark-callout strong { color: var(--cyan); font-weight: 600; }
